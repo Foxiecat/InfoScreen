@@ -1,0 +1,18 @@
+.slider {
+    width: 100%;
+    height: 1000px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+.slides {
+    display: flex;
+    height: 100%;
+    transition: transform 1s ease;
+}
+.slides img {
+    width: 710px;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    flex-shrink: 0;
+}

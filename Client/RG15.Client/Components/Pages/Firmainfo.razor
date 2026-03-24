@@ -1,0 +1,100 @@
+@page "/{id:guid}"
+@rendermode InteractiveServer
+
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+@using RG15.Client.Containers
+@using RG15.Client.HttpClients
+@using RG15.Client.Models
+
+@inject IHttpClientFactory HttpClientFactory
+@inject ProtectedLocalStorage LocalStorage
+@inject FirmaHttpClient Http
+@inject FirmaStateContainer FirmaState
+@inject NavigationManager Navigation
+
+<div id="firmainfo" class="screen active">
+    @if (selectedFirma != null)
+    {
+        <div class="topbar">
+            <button class="tilbake" @onclick="RedirectToFirmaliste">←</button>
+        </div>
+        <div class="firmadetaljer">
+            <div class="firmanavn-row">
+                <h2>@selectedFirma.Navn</h2>
+                <img class="logo" src="@selectedFirma.Logo" alt="Firmalogo"/>
+            </div>
+            <p><strong>E-post:</strong> @selectedFirma.Epost</p>
+            <p><strong>Telefon (+47):</strong> @selectedFirma.Telefon</p>
+            <div class="map-section">
+                <h4>Finn veien:</h4>
+                <p><strong>Etasje:</strong> @selectedFirma.Etasje. @selectedFirma.Info</p>
+                <img src="@selectedFirma.Kart" alt="Kart over kontorplassering"/>
+            </div>
+        </div>
+
+        <AuthorizeView>
+          <Authorized>
+                <button @onclick="EditFirma"><span>Edit</span></button>
+                <button @onclick="DeleteFirma"><span>Delete</span></button>
+            </Authorized>
+        </AuthorizeView>
+    }
+    else
+    {
+        <div class="topbar">
+            <button class="tilbake" @onclick="RedirectToFirmaliste">←</button>
+        </div>
+        <p>Laster...</p>
+    }
+    </div>
+
+    @code {
+    [Parameter] public Guid Id { get; set; }
+
+    private Firma? selectedFirma;
+
+    protected override async Task OnInitializedAsync()
+    {
+        selectedFirma = FirmaState.Value;
+
+        if (selectedFirma == null || selectedFirma.Id != Id)
+        {
+            selectedFirma = await Http.GetFirmaByIdAsync(Id);
+            if (selectedFirma != null)
+            {
+                FirmaState.SetValue(selectedFirma);
+            }
+        }
+    }
+
+    public void RedirectToFirmaliste()
+    {
+        FirmaState.Value = null;
+        Navigation.NavigateTo("/firmaliste");
+        StateHasChanged();
+    }
+
+    private void EditFirma()
+    {
+        Navigation.NavigateTo($"/edit/{selectedFirma.Id}");
+        StateHasChanged();
+    }
+
+    private async Task DeleteFirma()
+    {
+        HttpResponseMessage success = await Http.DeleteFirmaAsync(Id);
+        if (success.IsSuccessStatusCode)
+        {
+            RedirectToFirmaliste();
+        }
+        else
+        {
+            string error = await success.Content.ReadAsStringAsync();
+
+            Console.WriteLine($"Failed to delete Firma: {success.StatusCode}");
+            Console.WriteLine($"Reason: {success.ReasonPhrase}");
+            Console.WriteLine($"Details: {error}");
+        }
+    }
+}

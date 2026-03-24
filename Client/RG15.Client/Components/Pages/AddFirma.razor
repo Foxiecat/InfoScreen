@@ -1,0 +1,108 @@
+@page "/addfirma"
+@rendermode InteractiveServer
+
+@using System.Net.Http.Headers
+@using Microsoft.AspNetCore.Components.Authorization
+@using RG15.Client.HttpClients
+@using RG15.Client.Models
+
+@inject FirmaHttpClient Http
+@inject NavigationManager Navigation
+
+<div class="topbar">
+    <button class="tilbake" @onclick="RedirectToFirmaliste">←</button>
+</div>
+<AuthorizeView>
+    <Authorized>
+        <div>
+            <label>Firma Navn:</label>
+            <input type="text" @bind="request.Navn" placeholder="Navn" />
+            <label>Etasje:</label>
+            <input type="text" @bind="request.Etasje" placeholder="Etasje" />
+            <label>Info:</label>
+            <input type="text" @bind="request.Info" placeholder="Info" />
+            <label>Epost:</label>
+            <input type="text" @bind="request.Epost" placeholder="Epost" />
+            <label>Telefon:</label>
+            <input type="text" @bind="request.Telefon" placeholder="Telefon" />
+            <label>Logo:</label>
+            <InputFile Value="@request.Logo" OnChange="@(e => request.Logo = e.File)" />
+            <label>Kart:</label>
+            <InputFile Value="@request.Kart" OnChange="@(e => request.Kart = e.File)" />
+            <button @onclick="OnValidSubmit">Lagre</button>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <p>Du har ikke tillatelse til å legge til firmaer.</p>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code
+{
+    public FirmaRequest request = new();
+
+    private async Task OnValidSubmit()
+    {
+        try
+        {
+            var content = new MultipartFormDataContent();
+
+            // Add text fields
+            content.Add(new StringContent(request.Navn ?? ""),    "Navn");
+            content.Add(new StringContent(request.Etasje ?? ""),  "Etasje");
+            content.Add(new StringContent(request.Info ?? ""),    "Info");
+            content.Add(new StringContent(request.Epost ?? ""),   "Epost");
+            content.Add(new StringContent(request.Telefon ?? ""), "Telefon");
+
+            // Add files if selected
+            if (request.Logo != null)
+            {
+                MemoryStream logoStream = new();
+                await request.Logo.OpenReadStream().CopyToAsync(logoStream);
+                logoStream.Position = 0;
+
+                StreamContent logoContent = new(logoStream);
+                logoContent.Headers.ContentType = new MediaTypeHeaderValue(request.Logo.ContentType);
+                content.Add(logoContent, "Logo", request.Logo.Name);
+            }
+
+            if (request.Kart != null)
+            {
+                var kartStream = new MemoryStream();
+                await request.Kart.OpenReadStream().CopyToAsync(kartStream);
+                kartStream.Position = 0;
+
+                StreamContent kartContent = new(kartStream);
+                kartContent.Headers.ContentType = new MediaTypeHeaderValue(request.Kart.ContentType);
+                content.Add(kartContent, "Kart", request.Kart.Name);
+            }
+
+            Console.WriteLine($"Sending Navn={request.Navn}, Etasje={request.Etasje}, Info={request.Info}, Epost={request.Epost}, Telefon={request.Telefon}");
+            Console.WriteLine($"Logo={request.Logo?.Name}");
+            Console.WriteLine($"Kart={request.Kart?.Name}");
+
+            var success = await Http.CreateFirmaAsync(content);
+            if (success.IsSuccessStatusCode)
+            {
+                RedirectToFirmaliste();
+            }
+            else
+            {
+                var error = await success.Content.ReadAsStringAsync();
+
+                Console.WriteLine($"Failed to add firma: {success.StatusCode}");
+                Console.WriteLine($"Reason: {success.ReasonPhrase}");
+                Console.WriteLine($"Details: {error}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error adding firma: {ex.Message}");
+        }
+    }
+
+    public void RedirectToFirmaliste()
+    {
+        Navigation.NavigateTo("/firmaliste");
+    }
+}

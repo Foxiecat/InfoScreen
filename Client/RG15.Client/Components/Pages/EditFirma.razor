@@ -1,0 +1,117 @@
+@page "/edit/{id:guid}"
+@rendermode InteractiveServer
+
+@using System.Net.Http.Headers
+@using RG15.Client.Containers
+@using RG15.Client.HttpClients
+@using RG15.Client.Models
+
+@inject FirmaHttpClient Http
+@inject FirmaStateContainer FirmaState
+@inject NavigationManager Navigation
+
+<div id="firmainfo" class="screen active">
+@if (_selectedFirma != null)
+{
+    <div class="topbar">
+        <button class="tilbake" @onclick="Tilbake">←</button>
+    </div>
+            <EditForm Model="Request" OnValidSubmit="OnValidSubmit">
+                <label>Firma Navn:</label>
+                <InputText @bind-Value="Request.Navn" placeholder="@Request.Navn" />
+                <label>Etasje:</label>
+                <InputText @bind-Value="Request.Etasje" placeholder="@Request.Etasje" />
+                <label>Info:</label>
+                <InputText @bind-Value="Request.Info" placeholder="@Request.Info" />
+                <label>Epost:</label>
+                <InputText @bind-Value="Request.Epost" placeholder="@Request.Epost" />
+                <label>Telefon:</label>
+                <InputText @bind-Value="Request.Telefon" placeholder="@Request.Telefon" />
+                <label>Logo:</label>
+                <InputFile Value="@Request.Logo" OnChange="@(e => Request.Logo = e.File)" />
+                <label>Kart:</label>
+                <InputFile Value="@Request.Kart" OnChange="@(e => Request.Kart = e.File)" />
+                <button type="submit">Lagre</button>
+            </EditForm>
+}
+else
+{
+    <div class="topbar">
+        <button class="tilbake" @onclick="Tilbake">←</button>
+    </div>
+    <p>Laster...</p>
+}
+</div>
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private Firma _selectedFirma = new();
+    public FirmaRequest Request = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _selectedFirma = await Http.GetFirmaByIdAsync(Id);
+
+        Request.Navn = _selectedFirma.Navn;
+        Request.Etasje = _selectedFirma.Etasje;
+        Request.Info = _selectedFirma.Info;
+        Request.Epost = _selectedFirma.Epost;
+        Request.Telefon = _selectedFirma.Telefon;
+    }
+
+    private async Task OnValidSubmit()
+    {
+        var content = new MultipartFormDataContent();
+
+        // Add text fields
+        content.Add(new StringContent(Request.Navn ?? ""), "Navn");
+        content.Add(new StringContent(Request.Etasje ?? ""), "Etasje");
+        content.Add(new StringContent(Request.Info ?? ""), "Info");
+        content.Add(new StringContent(Request.Epost ?? ""), "Epost");
+        content.Add(new StringContent(Request.Telefon ?? ""), "Telefon");
+
+        if (Request.Logo != null)
+        {
+            MemoryStream logoStream = new();
+            await Request.Logo.OpenReadStream().CopyToAsync(logoStream);
+            logoStream.Position = 0;
+
+            StreamContent logoContent = new(logoStream);
+            logoContent.Headers.ContentType = new MediaTypeHeaderValue(Request.Logo.ContentType);
+            content.Add(logoContent, "Logo", Request.Logo.Name);
+        }
+
+        if (Request.Kart != null)
+        {
+            var kartStream = new MemoryStream();
+            await Request.Kart.OpenReadStream().CopyToAsync(kartStream);
+            kartStream.Position = 0;
+
+            StreamContent kartContent = new(kartStream);
+            kartContent.Headers.ContentType = new MediaTypeHeaderValue(Request.Kart.ContentType);
+            content.Add(kartContent, "Kart", Request.Kart.Name);
+        }
+
+        var success = await Http.UpdateFirmaAsync(Id, content);
+        if (success.IsSuccessStatusCode)
+        {
+            Tilbake();
+        }
+        else
+        {
+            var error = await success.Content.ReadAsStringAsync();
+
+            Console.WriteLine($"Failed to add firma: {success.StatusCode}");
+            Console.WriteLine($"Reason: {success.ReasonPhrase}");
+            Console.WriteLine($"Details: {error}");
+        }
+    }
+
+    private async void Tilbake()
+    {
+        FirmaState.Value = await Http.GetFirmaByIdAsync(Id);
+        Navigation.NavigateTo($"/{Id}");
+        StateHasChanged();
+    }
+
+}

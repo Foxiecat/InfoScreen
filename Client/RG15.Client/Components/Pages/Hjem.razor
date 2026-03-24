@@ -1,0 +1,21 @@
+@page "/"
+
+@inject  NavigationManager Navigation
+
+<div id="hjem" class="screen active">
+    <div class="frontpage_headline">
+        <h1>Velkommen til RG15</h1>
+    </div>
+    <SliderComponent Images="@sliderImages" OnClick="RedirectToFirmaliste" />
+    <button @onclick="RedirectToFirmaliste" class="frontpage_btn">Her for å besøke noen?</button>
+</div>
+
+@code {
+    private List<string> sliderImages = ["gfx/sliderimg3.png", "gfx/sliderimg2.png"];
+
+    public void RedirectToFirmaliste()
+    {
+        Navigation.NavigateTo("/firmaliste");
+        StateHasChanged();
+    }
+}
