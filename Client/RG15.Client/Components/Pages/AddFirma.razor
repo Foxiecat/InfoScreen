@@ -1,7 +1,6 @@
 @page "/addfirma"
 @rendermode InteractiveServer
 
-@using System.Net.Http.Headers
 @using RG15.Client.HttpClients
 @using RG15.Client.Models
 @using RG15.Client.Services
@@ -9,30 +8,12 @@
 @inject FirmaHttpClient Http
 @inject NavigationManager Navigation
 
-<EditForm Model="Request" OnValidSubmit="OnValidSubmit">
-    <DataAnnotationsValidator/>
-    <ValidationSummary/>
-    <label>Firma Navn:</label>
-    <InputText @bind-Value="Request.Navn" placeholder="Navn" required="required" />
-    <label>Etasje:</label>
-    <InputText @bind-Value="Request.Etasje" placeholder="Etasje" required="required"/>
-    <label>Info:</label>
-    <InputText @bind-Value="Request.Info" placeholder="Info" required="required"/>
-    <label>Epost:</label>
-    <InputText @bind-Value="Request.Epost" placeholder="Epost" required="required"/>
-    <label>Telefon:</label>
-    <InputText @bind-Value="Request.Telefon" placeholder="Telefon" required="required"/>
-    InputText <label>Logo:</label>
-    <InputFile Value="@Request.Logo" OnChange="@(e => Request.Logo = e.File)"/>
-    <label>Kart:</label>
-    <InputFile Value="@Request.Kart" OnChange="@(e => Request.Kart = e.File)"/>
-    <button type="submit">Lagre</button>
-</EditForm>
+<Topbar NavigateTo="/firmaliste" />
+
+<FirmaForm Request="Request" OnValidSubmit="OnValidSubmit" />
 @code
 {
     public FirmaRequest Request = new();
-
-    // TODO: Add validation
     private async Task OnValidSubmit()
     {
         try

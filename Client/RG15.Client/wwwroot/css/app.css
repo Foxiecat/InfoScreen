@@ -40,16 +40,6 @@ button {
   color: white;
 }
 
-.frontpage_btn {
-  margin-top: 3rem;
-  padding: 2rem 4rem;
-  font-size: 1.8rem;
-  cursor: pointer;
-  border: none;
-  background-color: #000;
-  color: white;
-}
-
 .firmabutton {
   display: none;
   justify-content: center;

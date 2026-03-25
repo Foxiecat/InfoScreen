@@ -9,8 +9,7 @@
 @inject NavigationManager Navigation
 
 <div>
-    <Topbar NavigateTo="/" />
-    <input type="text" placeholder="Søk firma..." @oninput="SearchFirma"/>
+    <Topbar NavigateTo="/" ShowSearch="true" ShowAddButton="true" OnSearch="SearchFirma" />
 </div>
     <div class="grid">
         @if (FirmaState.LoadError)
@@ -48,9 +47,8 @@
         Navigation.NavigateTo($"/{firma.Id}");
     }
 
-    private void SearchFirma(ChangeEventArgs e)
+    private void SearchFirma(string query)
     {
-        var query = e.Value?.ToString() ?? "";
         filteredFirmaer = [..
             FirmaState.Values
             .Where(f => f.Navn.Contains(query, StringComparison.OrdinalIgnoreCase))

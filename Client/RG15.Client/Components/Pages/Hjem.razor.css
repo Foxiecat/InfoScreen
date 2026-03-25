@@ -14,3 +14,13 @@ div .frontpage_headline {
 div .frontpage_headline h1 {
     font-size: 3.6rem;
 }
+
+.frontpage_btn {
+    margin-top: 3rem;
+    padding: 2rem 4rem;
+    font-size: 1.8rem;
+    cursor: pointer;
+    border: none;
+    background-color: #000;
+    color: white;
+}

@@ -4,7 +4,7 @@
     padding: 0.5rem;
     position: relative;
 }
-.topbar input[type="text"] {
+.topbar input {
     flex: 1;
     padding: 1.3rem;
 }

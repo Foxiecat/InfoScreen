@@ -1,0 +1,27 @@
+@using RG15.Client.Models
+
+<EditForm Model="Request" OnValidSubmit="OnValidSubmit">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Firma Navn:</label>
+    <InputText @bind-Value="Request.Navn" placeholder="Navn" required="required" />
+    <label>Etasje:</label>
+    <InputText @bind-Value="Request.Etasje" placeholder="Etasje" required="required"/>
+    <label>Info:</label>
+    <InputText @bind-Value="Request.Info" placeholder="Info" required="required"/>
+    <label>Epost:</label>
+    <InputText @bind-Value="Request.Epost" placeholder="Epost" required="required"/>
+    <label>Telefon:</label>
+    <InputText @bind-Value="Request.Telefon" placeholder="Telefon" required="required"/>
+    <label>Logo:</label>
+    <InputFile OnChange="@(e => Request.Logo = e.File)"/>
+    <label>Kart:</label>
+    <InputFile OnChange="@(e => Request.Kart = e.File)"/>
+    <button type="submit">@SubmitLabel</button>
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired] public FirmaRequest Request { get; set; } = default!;
+    [Parameter] public EventCallback OnValidSubmit { get; set; }
+    [Parameter] public string SubmitLabel { get; set; } = "Lagre";
+}

@@ -15,21 +15,7 @@
 
     @if (_selectedFirma != null)
     {
-        <label>Firma Navn:</label>
-        <InputText @bind-Value="Request.Navn" placeholder="@Request.Navn" required />
-        <label>Etasje:</label>
-        <InputText @bind-Value="Request.Etasje" placeholder="@Request.Etasje" required />
-        <label>Info:</label>
-        <InputText @bind-Value="Request.Info" placeholder="@Request.Info" required />
-        <label>Epost:</label>
-        <InputText @bind-Value="Request.Epost" placeholder="@Request.Epost" required />
-        <label>Telefon:</label>
-        <InputText @bind-Value="Request.Telefon" placeholder="@Request.Telefon" required />
-        <label>Logo:</label>
-        <InputFile OnChange="@(e => Request.Logo = e.File)" required />
-        <label>Kart:</label>
-        <InputFile OnChange="@(e => Request.Kart = e.File)" required />
-        <button @onclick="ShowConfirm">Lagre</button>
+        <FirmaForm Request="Request" OnValidSubmit="ShowConfirm" SubmitLabel="Oppdater" />
 
         <Confirm @ref="_confirm" Caption="Oppdatere Firma?" OnConfirmed="OnValidSubmit" />
     }

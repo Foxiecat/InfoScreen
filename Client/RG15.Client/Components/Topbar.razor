@@ -2,12 +2,17 @@
 @inject NavigationManager Navigation
 
 <div class="topbar">
-    @if (NavigateTo != "/")
-        <button class="tilbake" @onclick="Tilbake">←</button>
+    <button class="tilbake" @onclick="Tilbake">←</button>
+    @if (ShowSearch)
+    {
+        <input placeholder="Søk firma..." @oninput="SearchFirma"/>
+    }
     <AuthorizeView>
         <Authorized>
-            @if (NavigateTo == "/firmaliste")
-            <button @onclick="AddFirma"><span>+</span></button>
+            @if (ShowAddButton)
+            {
+                <button @onclick="AddFirma"><span>+</span></button>
+            }
         </Authorized>
     </AuthorizeView>
 </div>
@@ -15,10 +20,19 @@
 @code {
     [Parameter, EditorRequired] public string NavigateTo { get; set; }
     [Parameter] public EventCallback OnClick { get; set; }
+    [Parameter] public bool ShowSearch { get; set; }
+    [Parameter] public bool ShowAddButton { get; set; }
+    [Parameter] public EventCallback<string> OnSearch { get; set; }
+
     public async Task Tilbake()
     {
         await OnClick.InvokeAsync();
         Navigation.NavigateTo(NavigateTo);
+    }
+
+    private async Task SearchFirma(ChangeEventArgs e)
+    {
+        await OnSearch.InvokeAsync(e.Value?.ToString() ?? "");
     }
 
     private void AddFirma()
