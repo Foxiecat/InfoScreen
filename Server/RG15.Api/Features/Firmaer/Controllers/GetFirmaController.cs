@@ -36,10 +36,12 @@ public class GetFirmaController(
     public async Task<IActionResult> GetAllAsync()
     {
         logger.LogInformation("Retrieving all firmaer");
+
+        List<Firma> response = await dbContext.Firma
+            .OrderBy(firma => firma.Navn)
+            .ToListAsync();
         
-        List<Firma> response = await dbContext.Firma.ToListAsync();
-        
-        if (!response.Any())
+        if (response.Count == 0)
         {
             logger.LogInformation("No firmaer found in database");
             return Ok(Enumerable.Empty<FirmaResponse>());

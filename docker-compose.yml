@@ -1,0 +1,15 @@
+services:
+  sql-server:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: sql-server-container
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      SA_PASSWORD: "Password1_"
+    volumes:
+      - sql-volume:/var/opt/mssql
+    restart: unless-stopped
+volumes:
+  sql-volume:

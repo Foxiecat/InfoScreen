@@ -1,0 +1,28 @@
+@using Microsoft.AspNetCore.Components.Authorization
+@inject NavigationManager Navigation
+
+<div class="topbar">
+    @if (NavigateTo != "/")
+        <button class="tilbake" @onclick="Tilbake">←</button>
+    <AuthorizeView>
+        <Authorized>
+            @if (NavigateTo == "/firmaliste")
+            <button @onclick="AddFirma"><span>+</span></button>
+        </Authorized>
+    </AuthorizeView>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string NavigateTo { get; set; }
+    [Parameter] public EventCallback OnClick { get; set; }
+    public async Task Tilbake()
+    {
+        await OnClick.InvokeAsync();
+        Navigation.NavigateTo(NavigateTo);
+    }
+
+    private void AddFirma()
+    {
+        Navigation.NavigateTo("/addfirma");
+    }
+}

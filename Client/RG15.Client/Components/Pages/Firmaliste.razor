@@ -1,7 +1,5 @@
 @page "/firmaliste"
 @rendermode InteractiveServer
-
-@using Microsoft.AspNetCore.Components.Authorization
 @using RG15.Client.Containers
 @using RG15.Client.HttpClients
 @using RG15.Client.Models
@@ -10,16 +8,10 @@
 @inject FirmaStateContainer FirmaState
 @inject NavigationManager Navigation
 
-<div id="firmaliste" class="screen active">
-    <div class="topbar">
-        <button class="tilbake" @onclick="Tilbake"><span>←</span></button>
-        <AuthorizeView>
-            <Authorized>
-                <button @onclick="AddFirma"><span>+</span></button>
-            </Authorized>
-        </AuthorizeView>
-        <input type="text" placeholder="Søk firma..." @oninput="SearchFirma" />
-    </div>
+<div>
+    <Topbar NavigateTo="/" />
+    <input type="text" placeholder="Søk firma..." @oninput="SearchFirma"/>
+</div>
     <div class="grid">
         @if (FirmaState.LoadError)
         {
@@ -27,17 +19,15 @@
         }
         else
         {
-            @foreach (var firma in filteredFirmaer)
+            @foreach (Firma firma in filteredFirmaer)
             {
                 <FirmaKort Firma="@firma" OnClick="VisFirmainfo" />
             }
         }
     </div>
-</div>
 @code {
 
     private List<Firma> filteredFirmaer = [];
-    public Firma? SelectedFirma;
     private bool loadError = false;
 
     protected override async Task OnInitializedAsync()
@@ -52,22 +42,10 @@
             loadError = true;
         }
     }
-
-    private void Tilbake()
-    {
-        Navigation.NavigateTo("/");
-        StateHasChanged();
-    }
-
-    private void AddFirma()
-    {
-        Navigation.NavigateTo("/addfirma");
-    }
     private void VisFirmainfo(Firma firma)
     {
         FirmaState.SetValue(firma);
         Navigation.NavigateTo($"/{firma.Id}");
-        StateHasChanged();
     }
 
     private void SearchFirma(ChangeEventArgs e)

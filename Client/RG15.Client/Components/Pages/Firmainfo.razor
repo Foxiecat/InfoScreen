@@ -2,23 +2,18 @@
 @rendermode InteractiveServer
 
 @using Microsoft.AspNetCore.Components.Authorization
-@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
 @using RG15.Client.Containers
 @using RG15.Client.HttpClients
 @using RG15.Client.Models
 
-@inject IHttpClientFactory HttpClientFactory
-@inject ProtectedLocalStorage LocalStorage
 @inject FirmaHttpClient Http
 @inject FirmaStateContainer FirmaState
 @inject NavigationManager Navigation
 
-<div id="firmainfo" class="screen active">
+<div>
     @if (selectedFirma != null)
     {
-        <div class="topbar">
-            <button class="tilbake" @onclick="RedirectToFirmaliste">←</button>
-        </div>
+        <Topbar NavigateTo="/firmaliste"/>
         <div class="firmadetaljer">
             <div class="firmanavn-row">
                 <h2>@selectedFirma.Navn</h2>
@@ -42,9 +37,7 @@
     }
     else
     {
-        <div class="topbar">
-            <button class="tilbake" @onclick="RedirectToFirmaliste">←</button>
-        </div>
+        <Topbar NavigateTo="/firmaliste"/>
         <p>Laster...</p>
     }
     </div>
@@ -72,13 +65,11 @@
     {
         FirmaState.Value = null;
         Navigation.NavigateTo("/firmaliste");
-        StateHasChanged();
     }
 
     private void EditFirma()
     {
         Navigation.NavigateTo($"/edit/{selectedFirma.Id}");
-        StateHasChanged();
     }
 
     private async Task DeleteFirma()

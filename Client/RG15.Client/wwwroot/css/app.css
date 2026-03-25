@@ -29,3 +29,70 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+button {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  margin: 0.5rem;
+  cursor: pointer;
+  border: none;
+  background-color: #000;
+  color: white;
+}
+
+.frontpage_btn {
+  margin-top: 3rem;
+  padding: 2rem 4rem;
+  font-size: 1.8rem;
+  cursor: pointer;
+  border: none;
+  background-color: #000;
+  color: white;
+}
+
+.firmabutton {
+  display: none;
+  justify-content: center;
+}
+
+.firmabutton .firma_btn {
+  margin-top: 3rem;
+  padding: 1.5rem 3rem;
+  font-size: 1.4rem;
+  cursor: pointer;
+  border: none;
+  background-color: #000;
+  color: white;
+}
+
+input,
+textarea {
+  width: calc(100% - 2rem);
+  margin: 0.5rem 1rem;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+textarea {
+  height: 100px;
+  resize: none;
+}
+
+.firma-container {
+  max-height: 1300px;
+  overflow-y: auto;
+  padding-right: 8px;
+  padding-bottom: 6rem;
+}
+
+.firma-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.firma-container::-webkit-scrollbar-thumb {
+  background-color: #aaa;
+  border-radius: 4px;
+}

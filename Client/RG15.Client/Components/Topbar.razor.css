@@ -1,0 +1,23 @@
+.topbar {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    position: relative;
+}
+.topbar input[type="text"] {
+    flex: 1;
+    padding: 1.3rem;
+}
+.tilbake {
+    background-color: white;
+    color: black;
+    font-size: 4rem;
+    line-height: 1;
+    width: 80px;
+    height: 50px;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}

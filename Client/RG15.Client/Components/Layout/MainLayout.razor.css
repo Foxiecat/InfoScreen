@@ -1,0 +1,9 @@
+.phone {
+    width: 710px;
+    height: 1450px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+}

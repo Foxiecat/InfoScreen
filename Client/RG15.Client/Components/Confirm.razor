@@ -1,0 +1,26 @@
+<div class="confirm-overlay" style="display: @_displayStyle">
+    <div class="confirm-overlay-content">
+        <p>@Caption</p>
+        <button class="btn btn-primary" @onclick="@(() => ButtonClicked(true))">Ja</button>
+        <button class="btn btn-secondary" @onclick="@(() => ButtonClicked(false))">Nei</button>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Caption { get; set; }
+    [Parameter] public EventCallback OnConfirmed { get; set; }
+
+    private string _displayStyle = "none";
+
+    public void Show()
+    {
+        _displayStyle = "block";
+        StateHasChanged();
+    }
+
+    private async Task ButtonClicked(bool yes)
+    {
+        _displayStyle = "none";
+        if (yes) await OnConfirmed.InvokeAsync();
+    }
+}

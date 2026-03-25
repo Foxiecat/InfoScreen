@@ -2,7 +2,7 @@
 
 @inject  NavigationManager Navigation
 
-<div id="hjem" class="screen active">
+<div>
     <div class="frontpage_headline">
         <h1>Velkommen til RG15</h1>
     </div>
@@ -16,6 +16,5 @@
     public void RedirectToFirmaliste()
     {
         Navigation.NavigateTo("/firmaliste");
-        StateHasChanged();
     }
 }
