@@ -8,7 +8,7 @@
 @inject AuthHttpClient AuthClient
 @inject NavigationManager Navigation
 
-<div class="login-container">
+<div class="auth-container">
     <h2>Login</h2>
 
     @if (errorMessage != null)
@@ -16,15 +16,23 @@
         <p class="error">@errorMessage</p>
     }
 
-    <label>Navn:</label>
-    <input type="text" @bind="username" placeholder="Navn" />
+    <div class="form-group">
+        <label>Navn:</label>
+        <input type="text" @bind="username" placeholder="Navn" />
+    </div>
 
-    <label>Password:</label>
-    <input type="password" @bind="password" placeholder="Password" />
+    <div class="form-group">
+        <label>Password:</label>
+        <input type="password" @bind="password" placeholder="Password" />
+    </div>
 
-    <button @onclick="Login" disabled="@isLoading">
+    <button @onclick="HandleLogin" disabled="@isLoading">
         @(isLoading ? "Logger inn..." : "Login")
     </button>
+
+    <div class="auth-link">
+        <p>Har du ikke en konto? <a href="/register">Registrer deg her</a></p>
+    </div>
 </div>
 
 @code {
@@ -33,7 +41,7 @@
     private string? errorMessage;
     private bool isLoading = false;
 
-    private async Task Login()
+    private async Task HandleLogin()
     {
         isLoading = true;
         errorMessage = null;

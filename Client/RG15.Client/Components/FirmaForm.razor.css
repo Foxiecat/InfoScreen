@@ -1,0 +1,185 @@
+.firmadetaljer {
+  padding: 1rem;
+  text-align: left;
+}
+
+
+.firmadetaljer .firmanavn-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+::deep .firmadetaljer .firmanavn-row input.h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0;
+  width: auto !important;
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.firmadetaljer .logo-upload-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: auto;
+  border: 2px dashed #aaa;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.firmadetaljer .logo-preview {
+  width: 100%;
+  height: auto;
+}
+
+.firmadetaljer .logo-placeholder {
+  font-size: 0.7rem;
+  color: #888;
+  text-align: center;
+  padding: 0.25rem;
+}
+
+.firmadetaljer .logo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.firmadetaljer .logo-upload-box:hover .logo-overlay {
+  opacity: 1;
+}
+
+::deep .logo-upload-box input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+
+.firmadetaljer label {
+  display: inline-block;
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.field-row strong {
+  white-space: nowrap;
+}
+
+::deep .field-row input,
+::deep .field-row textarea {
+  flex: 1;
+  width: auto !important;
+}
+
+
+::deep .field-row input.inline-input-small {
+  flex-grow: 0 !important;
+  flex-shrink: 0 !important;
+  flex-basis: 60px !important;
+  width: 60px !important;
+  max-width: 60px !important;
+  min-width: 0 !important;
+}
+
+::deep .field-row input.inline-input {
+  flex: 1 !important;
+  height: auto;
+  min-height: 1.5rem;
+  resize: vertical;
+}
+
+
+.firmadetaljer .map-section {
+  margin-top: 1.5rem;
+}
+
+.firmadetaljer .map-section h4 {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.firmadetaljer .kart-upload-box {
+  width: 100%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #aaa;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.firmadetaljer .kart-preview {
+  width: 100%;
+  height: auto;
+}
+
+.firmadetaljer .kart-placeholder {
+  font-size: 0.7rem;
+  color: #888;
+  text-align: center;
+  padding: 0.25rem;
+}
+
+.firmadetaljer .kart-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.firmadetaljer .kart-upload-box:hover .kart-overlay {
+  opacity: 1;
+}
+
+::deep .kart-upload-box input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+
+.firmadetaljer .submit-row {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}

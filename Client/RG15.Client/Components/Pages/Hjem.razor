@@ -1,5 +1,7 @@
 @page "/"
-
+@using Microsoft.AspNetCore.Components.Authorization
+@using RG15.Client.Authentication
+@inject CustomAuthenticationStateProvider AuthProvider
 @inject  NavigationManager Navigation
 
 <div>
@@ -12,6 +14,11 @@
 
 @code {
     private List<string> sliderImages = ["gfx/sliderimg3.png", "gfx/sliderimg2.png"];
+
+    private async Task Logout()
+    {
+        await AuthProvider.Logout();
+    }
 
     public void RedirectToFirmaliste()
     {

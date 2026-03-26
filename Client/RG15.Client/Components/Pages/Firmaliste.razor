@@ -1,5 +1,6 @@
 @page "/firmaliste"
 @rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.Authorization
 @using RG15.Client.Containers
 @using RG15.Client.HttpClients
 @using RG15.Client.Models
@@ -9,21 +10,29 @@
 @inject NavigationManager Navigation
 
 <div>
-    <Topbar NavigateTo="/" ShowSearch="true" ShowAddButton="true" OnSearch="SearchFirma" />
+    <Topbar NavigateTo="/" ShowSearch="true" OnSearch="SearchFirma" />
 </div>
-    <div class="grid">
-        @if (FirmaState.LoadError)
+<div class="grid">
+    @if (FirmaState.LoadError)
+    {
+        <p>Kunne ikke laste firmaene. Prøv igjen senere.</p>
+    }
+    else
+    {
+        @foreach (Firma firma in filteredFirmaer)
         {
-            <p>Kunne ikke laste firmaene. Prøv igjen senere.</p>
+            <FirmaKort Firma="@firma" OnClick="VisFirmainfo" />
         }
-        else
-        {
-            @foreach (Firma firma in filteredFirmaer)
-            {
-                <FirmaKort Firma="@firma" OnClick="VisFirmainfo" />
-            }
-        }
-    </div>
+    }
+</div>
+
+<AuthorizeView>
+    <Authorized>
+        <div class="button-row">
+            <button @onclick="AddFirma"><span>Ny Firma</span></button>
+        </div>
+    </Authorized>
+</AuthorizeView>
 @code {
 
     private List<Firma> filteredFirmaer = [];
@@ -41,6 +50,8 @@
             loadError = true;
         }
     }
+
+    private void AddFirma() => Navigation.NavigateTo("/addfirma");
     private void VisFirmainfo(Firma firma)
     {
         FirmaState.SetValue(firma);

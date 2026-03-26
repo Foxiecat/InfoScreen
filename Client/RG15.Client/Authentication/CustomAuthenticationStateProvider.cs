@@ -31,15 +31,28 @@ public class CustomAuthenticationStateProvider(ProtectedLocalStorage localStorag
         return new AuthenticationState(_current);
     }
 
-    public async Task AuthenticateUser(string token)
+    public async Task AuthenticateUser(string? token)
     {
-        await _localStorage.SetAsync("authToken", token);
-        var handler = new JwtSecurityTokenHandler();
-        var jwtToken = handler.ReadJwtToken(token);
+        if (string.IsNullOrEmpty(token))
+        {
+            await _localStorage.DeleteAsync("authToken");
+            _current = new ClaimsPrincipal(new ClaimsIdentity());
+        }
+        else
+        {
+            await _localStorage.SetAsync("authToken", token);
+            var handler = new JwtSecurityTokenHandler();
+            var jwtToken = handler.ReadJwtToken(token);
+            var identity = new ClaimsIdentity(jwtToken.Claims, "jwt");
+            _current = new ClaimsPrincipal(identity);
+        }
 
-        var identity = new ClaimsIdentity(jwtToken.Claims, "jwt");
-        _current = new ClaimsPrincipal(identity);
         var state = new AuthenticationState(_current);
         NotifyAuthenticationStateChanged(Task.FromResult(state));
+    }
+
+    public async Task Logout()
+    {
+        await AuthenticateUser(null);
     }
 }

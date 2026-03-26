@@ -13,10 +13,9 @@
 
 <Topbar NavigateTo="@($"/{Id}")" />
 
-    @if (_selectedFirma != null)
+    @if (FirmaState.Value != null)
     {
-        <FirmaForm Request="Request" OnValidSubmit="ShowConfirm" SubmitLabel="Oppdater" />
-
+        <FirmaForm Request="Request" LogoPreviewUrl="@FirmaState.Value.Logo" KartPreviewUrl="@FirmaState.Value.Kart" OnValidSubmit="ShowConfirm" SubmitLabel="Oppdater" />
         <Confirm @ref="_confirm" Caption="Oppdatere Firma?" OnConfirmed="OnValidSubmit" />
     }
     else
@@ -26,19 +25,19 @@
 
     @code {
         [Parameter] public Guid Id { get; set; }
-        private Firma _selectedFirma = new();
+        //private Firma _selectedFirma = new();
         public FirmaRequest Request = new();
         private Confirm _confirm;
 
         protected override async Task OnInitializedAsync()
         {
-            _selectedFirma = await Http.GetFirmaByIdAsync(Id);
+            FirmaState.Value ??= await Http.GetFirmaByIdAsync(Id);
 
-            Request.Navn = _selectedFirma.Navn;
-            Request.Etasje = _selectedFirma.Etasje;
-            Request.Info = _selectedFirma.Info;
-            Request.Epost = _selectedFirma.Epost;
-            Request.Telefon = _selectedFirma.Telefon;
+            Request.Navn = FirmaState.Value.Navn;
+            Request.Etasje = FirmaState.Value.Etasje;
+            Request.Info = FirmaState.Value.Info;
+            Request.Epost = FirmaState.Value.Epost;
+            Request.Telefon = FirmaState.Value.Telefon;
         }
 
         private void ShowConfirm() => _confirm.Show();

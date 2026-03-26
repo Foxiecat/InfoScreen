@@ -1,0 +1,98 @@
+@page "/register"
+@rendermode InteractiveServer
+
+@using RG15.Client.HttpClients
+@inject AuthHttpClient AuthClient
+@inject NavigationManager Navigation
+
+<div class="auth-container">
+    <h2>Registrer</h2>
+
+    @if (errorMessage != null)
+    {
+        <p class="error">@errorMessage</p>
+    }
+    @if (successMessage != null)
+    {
+        <p class="success">@successMessage</p>
+    }
+
+    <div class="form-group">
+        <label>Navn:</label>
+        <input type="text" @bind="username" placeholder="Navn" />
+    </div>
+
+    <div class="form-group">
+        <label>Passord:</label>
+        <input type="password" @bind="password" placeholder="Passord" />
+    </div>
+
+    <div class="form-group">
+        <label>Bekreft Passord:</label>
+        <input type="password" @bind="confirmPassword" placeholder="Bekreft Passord" />
+    </div>
+
+    <button @onclick="HandleRegister" disabled="@isLoading">
+        @(isLoading ? "Registrerer..." : "Registrer")
+    </button>
+
+    <div class="auth-link">
+        <p>Har du allerede en konto? <a href="/login">Logg inn her</a></p>
+    </div>
+</div>
+
+@code {
+    private string username = "";
+    private string password = "";
+    private string confirmPassword = "";
+    private string? errorMessage;
+    private string? successMessage;
+    private bool isLoading = false;
+
+    private async Task HandleRegister()
+    {
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+        {
+            errorMessage = "Vennligst fyll ut alle felt.";
+            return;
+        }
+
+        if (password != confirmPassword)
+        {
+            errorMessage = "Passordene er ikke like.";
+            return;
+        }
+
+        isLoading = true;
+        errorMessage = null;
+        successMessage = null;
+
+        try
+        {
+            var success = await AuthClient.RegisterAsync(username, password);
+
+            if (success)
+            {
+                successMessage = "Registrering vellykket! Du kan nå logge inn.";
+                username = "";
+                password = "";
+                confirmPassword = "";
+                // Optionally redirect after a delay
+                await Task.Delay(2000);
+                Navigation.NavigateTo("/login");
+            }
+            else
+            {
+                errorMessage = "Registrering feilet. Brukernavnet kan være opptatt.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Noe gikk galt: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

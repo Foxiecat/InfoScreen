@@ -26,14 +26,17 @@
                 <p><strong>Etasje:</strong> @selectedFirma.Etasje. @selectedFirma.Info</p>
                 <img src="@selectedFirma.Kart" alt="Kart over kontorplassering"/>
             </div>
-        </div>
 
-        <AuthorizeView>
-          <Authorized>
-                <button @onclick="EditFirma"><span>Edit</span></button>
-                <button @onclick="DeleteFirma"><span>Delete</span></button>
-            </Authorized>
-        </AuthorizeView>
+            <AuthorizeView>
+                <Authorized>
+                    <div class="button-row">
+                        <button @onclick="EditFirma"><span>Rediger Firma</span></button>
+                        <button @onclick="ShowConfirm"><span>Slett Firma</span></button>
+                        <Confirm @ref="_confirm" Caption="Vil Du Slette Firma?" OnConfirmed="DeleteFirma" />
+                    </div>
+                </Authorized>
+            </AuthorizeView>
+        </div>
     }
     else
     {
@@ -44,7 +47,7 @@
 
     @code {
     [Parameter] public Guid Id { get; set; }
-
+    private Confirm _confirm;
     private Firma? selectedFirma;
 
     protected override async Task OnInitializedAsync()
@@ -60,6 +63,8 @@
             }
         }
     }
+
+    private void ShowConfirm() => _confirm.Show();
 
     public void RedirectToFirmaliste()
     {

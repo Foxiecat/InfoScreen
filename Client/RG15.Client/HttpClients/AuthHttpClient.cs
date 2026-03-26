@@ -13,6 +13,13 @@ public class AuthHttpClient(HttpClient httpClient)
             return null;
 
         AuthResponse? response = await result.Content.ReadFromJsonAsync<AuthResponse>();
-        return response.Token;
+        return response?.Token;
+    }
+
+    public async Task<bool> RegisterAsync(string name, string password)
+    {
+        var request = new { Name = name, Password = password };
+        HttpResponseMessage result = await httpClient.PostAsJsonAsync($"auth/register", request);
+        return result.IsSuccessStatusCode;
     }
 }

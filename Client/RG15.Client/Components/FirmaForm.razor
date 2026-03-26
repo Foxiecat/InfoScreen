@@ -1,27 +1,113 @@
 @using RG15.Client.Models
 
 <EditForm Model="Request" OnValidSubmit="OnValidSubmit">
-    <DataAnnotationsValidator/>
-    <ValidationSummary/>
-    <label>Firma Navn:</label>
-    <InputText @bind-Value="Request.Navn" placeholder="Navn" required="required" />
-    <label>Etasje:</label>
-    <InputText @bind-Value="Request.Etasje" placeholder="Etasje" required="required"/>
-    <label>Info:</label>
-    <InputText @bind-Value="Request.Info" placeholder="Info" required="required"/>
-    <label>Epost:</label>
-    <InputText @bind-Value="Request.Epost" placeholder="Epost" required="required"/>
-    <label>Telefon:</label>
-    <InputText @bind-Value="Request.Telefon" placeholder="Telefon" required="required"/>
-    <label>Logo:</label>
-    <InputFile OnChange="@(e => Request.Logo = e.File)"/>
-    <label>Kart:</label>
-    <InputFile OnChange="@(e => Request.Kart = e.File)"/>
-    <button type="submit">@SubmitLabel</button>
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="firmadetaljer">
+
+        <div class="firmanavn-row">
+            <InputText class="h2" @bind-Value="Request.Navn" placeholder="Firma Navn" required="required" />
+            <div class="logo-section">
+                <div class="logo-upload-box">
+                    @if (_logoPreviewUrl != null)
+                    {
+                        <img src="@_logoPreviewUrl" alt="Logo" class="logo-preview" />
+                    }
+                    else
+                    {
+                        <span class="logo-placeholder">
+                            &#9998;
+                            <strong>Logo:</strong><br/>
+                            <strong>Klikk for å laste opp</strong>
+                        </span>
+                        <span class="logo-placeholder"><strong></strong></span>
+                    }
+                    <div class="logo-overlay">&#9998; Endre</div>
+                    <InputFile OnChange="HandleLogoChange" title="" />
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <div class="field-row">
+                <strong>E-post:</strong>
+                <InputText @bind-Value="Request.Epost" placeholder="Epost" required="required" />
+            </div>
+            <div class="field-row">
+                <strong>Telefon (+47):</strong>
+                <InputText @bind-Value="Request.Telefon" placeholder="Telefon" required="required" />
+            </div>
+        </div>
+
+        <div class="map-section">
+            <h4>Finn veien:</h4>
+            <div class="field-row">
+                <strong>Etasje:</strong>
+                <InputText class="inline-input-small" @bind-Value="Request.Etasje" placeholder="Etasje" required="required" />
+                <InputText class="inline-input" @bind-Value="Request.Info" placeholder="Info" required="required" />
+            </div>
+            <div class="map-upload">
+                <div class="kart-upload-box">
+                    @if (_kartPreviewUrl != null)
+                    {
+                        <img src="@_kartPreviewUrl" alt="Kart" class="kart-preview" />
+                    }
+                    else
+                    {
+                        <span class="kart-placeholder">
+                            <strong>Kart:</strong><br/>
+                            <strong>Klikk for å laste opp</strong>
+                        </span>
+                    }
+                    <div class="kart-overlay">&#9998; Endre</div>
+                    <InputFile OnChange="HandleKartChange" title="" />
+                </div>
+            </div>
+        </div>
+
+        <div class="submit-row">
+            <button type="submit">@SubmitLabel</button>
+        </div>
+
+    </div>
 </EditForm>
 
 @code {
     [Parameter, EditorRequired] public FirmaRequest Request { get; set; } = default!;
+    [Parameter] public string? LogoPreviewUrl { get; set; }
+    [Parameter] public string? KartPreviewUrl { get; set; }
     [Parameter] public EventCallback OnValidSubmit { get; set; }
     [Parameter] public string SubmitLabel { get; set; } = "Lagre";
+
+    private string _logoPreviewUrl;
+    private string _kartPreviewUrl;
+
+    protected override void OnParametersSet()
+    {
+        _logoPreviewUrl = LogoPreviewUrl;
+        _kartPreviewUrl = KartPreviewUrl;
+    }
+
+    private async Task HandleLogoChange(InputFileChangeEventArgs e)
+    {
+        Request.Logo = e.File;
+        _logoPreviewUrl = await CreatePreviewUrl(e.File);
+    }
+
+    private async Task HandleKartChange(InputFileChangeEventArgs e)
+    {
+        Request.Kart = e.File;
+        _kartPreviewUrl = await CreatePreviewUrl(e.File);
+    }
+
+    private async Task<string> CreatePreviewUrl(IBrowserFile file)
+    {
+        const string format = "image/png";
+        var resizedImage = await file.RequestImageFileAsync(format, 300, 300);
+        using var stream = resizedImage.OpenReadStream();
+        using var ms = new MemoryStream();
+        await stream.CopyToAsync(ms);
+        return $"data:{format};base64,{Convert.ToBase64String(ms.ToArray())}";
+    }
 }

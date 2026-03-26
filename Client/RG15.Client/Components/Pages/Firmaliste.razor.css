@@ -4,3 +4,10 @@
     gap: 1rem;
     padding: 1rem;
 }
+
+.button-row {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
