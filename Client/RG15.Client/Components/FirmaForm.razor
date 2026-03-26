@@ -7,12 +7,15 @@
     <div class="firmadetaljer">
 
         <div class="firmanavn-row">
-            <InputText class="h2" @bind-Value="Request.Navn" placeholder="Firma Navn" required="required" />
+            <InputText class="h2"
+                       @bind-Value="Request.Navn"
+                       placeholder="Firma Navn"/>
+            <ValidationMessage For="() => Request.Navn" />
             <div class="logo-section">
                 <div class="logo-upload-box">
                     @if (_logoPreviewUrl != null)
                     {
-                        <img src="@_logoPreviewUrl" alt="Logo" class="logo-preview" />
+                        <img src="@_logoPreviewUrl" alt="Logo" class="logo-preview"/>
                     }
                     else
                     {
@@ -24,7 +27,8 @@
                         <span class="logo-placeholder"><strong></strong></span>
                     }
                     <div class="logo-overlay">&#9998; Endre</div>
-                    <InputFile OnChange="HandleLogoChange" title="" />
+                    <InputFile OnChange="HandleLogoChange" title=""/>
+                    <ValidationMessage For="() => Request.Logo"/>
                 </div>
             </div>
         </div>
@@ -32,26 +36,30 @@
         <div class="contact-section">
             <div class="field-row">
                 <strong>E-post:</strong>
-                <InputText @bind-Value="Request.Epost" placeholder="Epost" required="required" />
+                <InputText @bind-Value="Request.Epost" placeholder="Epost"/>
             </div>
+            <ValidationMessage For="() => Request.Epost" />
             <div class="field-row">
                 <strong>Telefon (+47):</strong>
-                <InputText @bind-Value="Request.Telefon" placeholder="Telefon" required="required" />
+                <InputText @bind-Value="Request.Telefon" placeholder="Telefon"/>
             </div>
+            <ValidationMessage For="() => Request.Telefon" />
         </div>
 
         <div class="map-section">
             <h4>Finn veien:</h4>
             <div class="field-row">
                 <strong>Etasje:</strong>
-                <InputText class="inline-input-small" @bind-Value="Request.Etasje" placeholder="Etasje" required="required" />
-                <InputText class="inline-input" @bind-Value="Request.Info" placeholder="Info" required="required" />
+                <InputText class="inline-input-small" @bind-Value="Request.Etasje" placeholder="Etasje" />
+                <InputText class="inline-input" @bind-Value="Request.Info" placeholder="Info"/>
             </div>
+            <ValidationMessage For="() => Request.Etasje" />
+            <ValidationMessage For="() => Request.Info" />
             <div class="map-upload">
                 <div class="kart-upload-box">
                     @if (_kartPreviewUrl != null)
                     {
-                        <img src="@_kartPreviewUrl" alt="Kart" class="kart-preview" />
+                        <img src="@_kartPreviewUrl" alt="Kart" class="kart-preview"/>
                     }
                     else
                     {
@@ -61,8 +69,9 @@
                         </span>
                     }
                     <div class="kart-overlay">&#9998; Endre</div>
-                    <InputFile OnChange="HandleKartChange" title="" />
+                    <InputFile OnChange="HandleKartChange" title=""/>
                 </div>
+                <ValidationMessage For="() => Request.Kart" />
             </div>
         </div>
 
@@ -80,13 +89,25 @@
     [Parameter] public EventCallback OnValidSubmit { get; set; }
     [Parameter] public string SubmitLabel { get; set; } = "Lagre";
 
+    private EditContext _editContext = default!;
     private string _logoPreviewUrl;
     private string _kartPreviewUrl;
 
     protected override void OnParametersSet()
     {
+        if (_editContext == null || _editContext.Model != Request)
+        {
+            _editContext = new EditContext(Request);
+        }
+
         _logoPreviewUrl = LogoPreviewUrl;
         _kartPreviewUrl = KartPreviewUrl;
+    }
+
+    private void ValidateField(System.Linq.Expressions.Expression<Func<object>> property)
+    {
+        // Notifies the EditContext that a field has changed, triggering validation for that specific field
+        _editContext.NotifyFieldChanged(FieldIdentifier.Create(property));
     }
 
     private async Task HandleLogoChange(InputFileChangeEventArgs e)

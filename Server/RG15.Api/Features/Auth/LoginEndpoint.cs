@@ -17,6 +17,8 @@ public class LoginEndpoint(IHttpContextAccessor accessor, ILogger<LoginEndpoint>
         app.MapPost("auth/login", HandleAsync).WithName("Login").WithTags("Auth").AllowAnonymous();
     }
 
+
+
     protected override async Task<IResult> OnHandleAsync(LoginRequest request, CancellationToken ct)
     {
         AppDbContext dbContext = GetRequired<AppDbContext>();

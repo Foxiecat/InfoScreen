@@ -9,11 +9,10 @@ public record RegisterRequest(string Name, string Password);
 public class RegisterEndpoint(IHttpContextAccessor accessor, ILogger<RegisterEndpoint> logger)
     : BaseEndpoint<RegisterRequest>(accessor)
 {
-    protected new ILogger Logger = logger;
 
     public override void Configure(IEndpointRouteBuilder app)
     {
-        app.MapPost("auth/register", HandleAsync).WithName("Register").WithTags("Auth").AllowAnonymous();
+        app.MapPost("auth/register", HandleAsync).WithName("Register").WithTags("Auth").RequireAuthorization();
     }
 
     protected override async Task<IResult> OnHandleAsync(RegisterRequest request, CancellationToken ct)

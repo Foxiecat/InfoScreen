@@ -1,44 +1,48 @@
 @page "/register"
 @rendermode InteractiveServer
 
+@using Microsoft.AspNetCore.Components.Authorization
 @using RG15.Client.HttpClients
 @inject AuthHttpClient AuthClient
 @inject NavigationManager Navigation
 
 <div class="auth-container">
-    <h2>Registrer</h2>
+    <AuthorizeView>
+        <Authorized>
+            <h2>Registrer</h2>
 
-    @if (errorMessage != null)
-    {
-        <p class="error">@errorMessage</p>
-    }
-    @if (successMessage != null)
-    {
-        <p class="success">@successMessage</p>
-    }
+            @if (errorMessage != null)
+            {
+                <p class="error">@errorMessage</p>
+            }
+            @if (successMessage != null)
+            {
+                <p class="success">@successMessage</p>
+            }
 
-    <div class="form-group">
-        <label>Navn:</label>
-        <input type="text" @bind="username" placeholder="Navn" />
-    </div>
+            <div class="form-group">
+                <label>Navn:</label>
+                <input type="text" @bind="username" placeholder="Brukernavn" />
+            </div>
 
-    <div class="form-group">
-        <label>Passord:</label>
-        <input type="password" @bind="password" placeholder="Passord" />
-    </div>
+            <div class="form-group">
+                <label>Passord:</label>
+                <input type="password" @bind="password" placeholder="Passord" />
+            </div>
 
-    <div class="form-group">
-        <label>Bekreft Passord:</label>
-        <input type="password" @bind="confirmPassword" placeholder="Bekreft Passord" />
-    </div>
+            <div class="form-group">
+                <label>Bekreft Passord:</label>
+                <input type="password" @bind="confirmPassword" placeholder="Bekreft Passord" />
+            </div>
 
-    <button @onclick="HandleRegister" disabled="@isLoading">
-        @(isLoading ? "Registrerer..." : "Registrer")
-    </button>
-
-    <div class="auth-link">
-        <p>Har du allerede en konto? <a href="/login">Logg inn her</a></p>
-    </div>
+            <button @onclick="HandleRegister" disabled="@isLoading">
+                @(isLoading ? "Registrerer..." : "Registrer")
+            </button>
+        </Authorized>
+        <NotAuthorized>
+            <h2>Oops! Bare en administrator kan registrere nye administratorer.</h2>
+        </NotAuthorized>
+    </AuthorizeView>
 </div>
 
 @code {
@@ -77,9 +81,9 @@
                 username = "";
                 password = "";
                 confirmPassword = "";
-                // Optionally redirect after a delay
+
                 await Task.Delay(2000);
-                Navigation.NavigateTo("/login");
+                Navigation.NavigateTo("/firmaliste");
             }
             else
             {

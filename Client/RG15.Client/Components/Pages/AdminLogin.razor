@@ -9,7 +9,7 @@
 @inject NavigationManager Navigation
 
 <div class="auth-container">
-    <h2>Login</h2>
+    <h2>Logg in</h2>
 
     @if (errorMessage != null)
     {
@@ -17,22 +17,18 @@
     }
 
     <div class="form-group">
-        <label>Navn:</label>
-        <input type="text" @bind="username" placeholder="Navn" />
+        <label>Brukernavn:</label>
+        <input type="text" @bind="username" placeholder="Brukernavn" />
     </div>
 
     <div class="form-group">
-        <label>Password:</label>
-        <input type="password" @bind="password" placeholder="Password" />
+        <label>Passord:</label>
+        <input type="password" @bind="password" placeholder="Passord" />
     </div>
 
     <button @onclick="HandleLogin" disabled="@isLoading">
-        @(isLoading ? "Logger inn..." : "Login")
+        @(isLoading ? "Logger inn..." : "Logg in")
     </button>
-
-    <div class="auth-link">
-        <p>Har du ikke en konto? <a href="/register">Registrer deg her</a></p>
-    </div>
 </div>
 
 @code {

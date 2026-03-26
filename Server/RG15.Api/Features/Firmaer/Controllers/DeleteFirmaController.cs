@@ -16,14 +16,11 @@ public class DeleteFirmaController(
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> DeleteByIdAsync(Guid id)
     {
-        logger.LogInformation("Deleting firma with ID: {Id}", id);
-        
         try
         {
             Firma? existingFirma = await dbContext.Firma.FindAsync(id);
             if (existingFirma == null)
             {
-                logger.LogWarning("Firma not found for deletion with ID: {Id}", id);
                 return NotFound($"Firma with ID {id} was not found");
             }
 
