@@ -14,8 +14,6 @@ public class TokenService(IConfiguration config, ILogger<TokenService> logger) :
     {
         try
         {
-            logger.LogInformation("Generating token for admin: {AdminId}", admin.Id);
-            
             List<Claim> claims =
             [
                 new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
@@ -47,7 +45,6 @@ public class TokenService(IConfiguration config, ILogger<TokenService> logger) :
             );
 
             string tokenString = new JwtSecurityTokenHandler().WriteToken(token);
-            logger.LogInformation("Token generated successfully for admin: {AdminId}", admin.Id);
             return tokenString;
         }
         catch (Exception ex)
@@ -87,28 +84,23 @@ public class TokenService(IConfiguration config, ILogger<TokenService> logger) :
             string userId = jwtToken
                 .Claims.First(claim => claim.Type == ClaimTypes.NameIdentifier)
                 .Value;
-            
-            logger.LogInformation("Token validated successfully for user: {UserId}", userId);
+
             return userId;
         }
         catch (SecurityTokenExpiredException)
         {
-            logger.LogWarning("Token validation failed: Token expired");
             throw new UnauthorizedAccessException("Token has expired");
         }
         catch (SecurityTokenInvalidSignatureException)
         {
-            logger.LogWarning("Token validation failed: Invalid signature");
             throw new UnauthorizedAccessException("Invalid token signature");
         }
         catch (SecurityTokenException ex)
         {
-            logger.LogWarning(ex, "Token validation failed: Security token exception");
             throw new UnauthorizedAccessException("Invalid token");
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Token validation failed: Unexpected error");
             throw new UnauthorizedAccessException("Token validation failed");
         }
     }

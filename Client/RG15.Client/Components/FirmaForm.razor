@@ -6,14 +6,14 @@
 
         <div class="firmanavn-row">
             <InputText class="h2"
-                       @bind-Value="Request.Navn"
+                       @bind-Value="Request.Name"
                        placeholder="Firma Navn"/>
-            <ValidationMessage For="() => Request.Navn" />
+            <ValidationMessage For="() => Request.Name" />
             <div class="logo-section">
                 <div class="logo-upload-box">
-                    @if (_logoPreviewUrl != null)
+                    @if (Request.Logo != null)
                     {
-                        <img src="@_logoPreviewUrl" alt="Logo" class="logo-preview"/>
+                        <img src="./@Request.Logo" alt="Logo" class="logo-preview"/>
                     }
                     else
                     {
@@ -34,30 +34,30 @@
         <div class="contact-section">
             <div class="field-row">
                 <strong>E-post:</strong>
-                <InputText @bind-Value="Request.Epost" placeholder="Epost"/>
+                <InputText @bind-Value="Request.Email" placeholder="Epost"/>
             </div>
-            <ValidationMessage For="() => Request.Epost" />
+            <ValidationMessage For="() => Request.Email" />
             <div class="field-row">
                 <strong>Telefon (+47):</strong>
-                <InputText @bind-Value="Request.Telefon" placeholder="Telefon"/>
+                <InputText @bind-Value="Request.Phone" placeholder="Telefon"/>
             </div>
-            <ValidationMessage For="() => Request.Telefon" />
+            <ValidationMessage For="() => Request.Phone" />
         </div>
 
         <div class="map-section">
             <h4>Finn veien:</h4>
             <div class="field-row">
                 <strong>Etasje:</strong>
-                <InputText class="inline-input-small" @bind-Value="Request.Etasje" placeholder="Etasje" />
+                <InputText class="inline-input-small" @bind-Value="Request.Floor" placeholder="Etasje" />
                 <InputText class="inline-input" @bind-Value="Request.Info" placeholder="Info"/>
             </div>
-            <ValidationMessage For="() => Request.Etasje" />
+            <ValidationMessage For="() => Request.Floor" />
             <ValidationMessage For="() => Request.Info" />
             <div class="map-upload">
                 <div class="kart-upload-box">
-                    @if (_kartPreviewUrl != null)
+                    @if (Request.Map != null)
                     {
-                        <img src="@_kartPreviewUrl" alt="Kart" class="kart-preview"/>
+                        <img src="./@Request.Map" alt="Kart" class="kart-preview"/>
                     }
                     else
                     {
@@ -69,7 +69,7 @@
                     <div class="kart-overlay">&#9998; Endre</div>
                     <InputFile OnChange="HandleKartChange" title=""/>
                 </div>
-                <ValidationMessage For="() => Request.Kart" />
+                <ValidationMessage For="() => Request.Map" />
             </div>
         </div>
 

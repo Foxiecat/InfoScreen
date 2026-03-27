@@ -3,9 +3,9 @@
 
 <Topbar NavigateTo="@($"/{Id}")" />
 
-@if (FirmaState.Value != null)
+@if (CompanyState.Value != null)
 {
-    <FirmaForm Request="Request" LogoPreviewUrl="@FirmaState.Value.Logo" KartPreviewUrl="@FirmaState.Value.Kart" OnValidSubmit="ShowConfirm" SubmitLabel="Oppdater" />
+    <FirmaForm Request="Request" OnValidSubmit="ShowConfirm" SubmitLabel="Oppdater" />
     <Confirm @ref="_confirm" Caption="Oppdatere Firma?" OnConfirmed="OnValidSubmit" />
 }
 else

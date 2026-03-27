@@ -8,10 +8,10 @@ namespace RG15.Client.Components.Pages;
 public partial class Firmainfo : ComponentBase
 {
     [Inject]
-    FirmaHttpClient Http { get; set; }
+    CompanyHttpClient Http { get; set; }
 
     [Inject]
-    FirmaStateContainer FirmaState { get; set; }
+    CompanyStateContainer CompanyState { get; set; }
 
     [Inject]
     NavigationManager Navigation { get; set; }
@@ -19,18 +19,18 @@ public partial class Firmainfo : ComponentBase
     [Parameter]
     public Guid Id { get; set; }
     private Confirm _confirm;
-    private Firma? selectedFirma;
+    private Company? selectedFirma;
 
     protected override async Task OnInitializedAsync()
     {
-        selectedFirma = FirmaState.Value;
+        selectedFirma = CompanyState.Value;
 
         if (selectedFirma == null || selectedFirma.Id != Id)
         {
-            selectedFirma = await Http.GetFirmaByIdAsync(Id);
+            selectedFirma = await Http.GetCompanyByIdAsync(Id);
             if (selectedFirma != null)
             {
-                FirmaState.SetValue(selectedFirma);
+                CompanyState.SetValue(selectedFirma);
             }
         }
     }
@@ -39,7 +39,7 @@ public partial class Firmainfo : ComponentBase
 
     public void RedirectToFirmaliste()
     {
-        FirmaState.Value = null;
+        CompanyState.Value = null;
         Navigation.NavigateTo("/firmaliste");
     }
 
@@ -50,7 +50,7 @@ public partial class Firmainfo : ComponentBase
 
     private async Task DeleteFirma()
     {
-        HttpResponseMessage success = await Http.DeleteFirmaAsync(Id);
+        HttpResponseMessage success = await Http.DeleteCompanyAsync(Id);
         if (success.IsSuccessStatusCode)
         {
             RedirectToFirmaliste();

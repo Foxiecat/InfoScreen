@@ -1,0 +1,68 @@
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
+using RG15.Client.Containers;
+using RG15.Client.HttpClients;
+using RG15.Client.Models;
+using RG15.Client.Services;
+
+namespace RG15.Client.Components.Pages;
+
+public partial class EditCompany
+{
+    [Inject] CompanyHttpClient Http { get; set; }
+    [Inject] CompanyStateContainer CompanyState { get; set; }
+    [Inject] NavigationManager Navigation { get; set; }
+    [Inject] private ImageStorageService ImageStorage { get; set; } = null!;
+
+    [Parameter] public Guid Id { get; set; }
+    public CompanyRequest Request = new();
+    private Confirm _confirm;
+
+    protected override async Task OnInitializedAsync()
+    {
+        CompanyState.Value ??= await Http.GetCompanyByIdAsync(Id);
+
+        Request.Name = CompanyState.Value.Name;
+        Request.Floor = CompanyState.Value.Floor;
+        Request.Info = CompanyState.Value.Info;
+        Request.Email = CompanyState.Value.Email;
+        Request.Phone = CompanyState.Value.Phone;
+        Request.Logo = CompanyState.Value.Logo;
+        Request.Map = CompanyState.Value.Map;
+
+        StateHasChanged();
+    }
+
+    private void ShowConfirm() => _confirm.Show();
+
+    private async Task OnValidSubmit()
+    {
+
+        Company content = new()
+        {
+            Name = Request.Name,
+            Floor = Request.Floor,
+            Info = Request.Info,
+            Email = Request.Email,
+            Phone = Request.Phone,
+            Logo = Request.Logo,
+            Map = Request.Map
+        };
+
+        var success = await Http.UpdateCompanyAsync(Id, content);
+        if (success.IsSuccessStatusCode)
+        {
+            CompanyState.Value = content;
+            Tilbake();
+        }
+        else
+        {
+            string error = await success.Content.ReadAsStringAsync();
+        }
+    }
+
+    private void Tilbake()
+    {
+        Navigation.NavigateTo($"/{Id}");
+    }
+}

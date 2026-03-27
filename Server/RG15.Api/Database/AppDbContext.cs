@@ -1,33 +1,36 @@
 using Microsoft.EntityFrameworkCore;
 using RG15.Api.Features.Auth;
-using RG15.Api.Features.Firmaer;
-using Microsoft.Extensions.Logging;
-using Microsoft.EntityFrameworkCore.Storage;
+using RG15.Api.Features.Companies;
 
 namespace RG15.Api.Database;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options, ILogger<AppDbContext> logger) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
-    public DbSet<Firma> Firma { get; set; }
+    public DbSet<Company> Company { get; set; }
     public DbSet<Admin> Admin { get; set; }
 
-    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        try
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Company>(entity =>
         {
-            var result = await base.SaveChangesAsync(cancellationToken);
-            logger.LogDebug("Database changes saved successfully. {Count} entities affected", result);
-            return result;
-        }
-        catch (DbUpdateException ex)
+            entity.HasKey(c => c.Id);
+            entity.Property(c => c.Name).IsRequired().HasMaxLength(255);
+            entity.Property(c => c.Email).IsRequired().HasMaxLength(255);
+            entity.Property(c => c.Phone).IsRequired().HasMaxLength(50);
+            entity.Property(c => c.Floor).IsRequired().HasMaxLength(50);
+            entity.Property(c => c.Info).IsRequired().HasMaxLength(2000);
+            entity.Property(c => c.Logo).IsRequired().HasMaxLength(500);
+            entity.Property(c => c.Map).IsRequired().HasMaxLength(500);
+        });
+
+        modelBuilder.Entity<Admin>(entity =>
         {
-            logger.LogError(ex, "Database update failed");
-            throw;
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Failed to save database changes");
-            throw;
-        }
+            entity.HasKey(a => a.Id);
+            entity.Property(a => a.Name).IsRequired().HasMaxLength(255);
+            entity.Property(a => a.PasswordHash).IsRequired().HasMaxLength(255);
+            entity.HasIndex(a => a.Name).IsUnique();
+        });
     }
 }

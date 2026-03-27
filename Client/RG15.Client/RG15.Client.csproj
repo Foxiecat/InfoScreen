@@ -84,8 +84,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\Images\Logo\" />
-    <Folder Include="wwwroot\Images\Map\" />
+    <Folder Include="wwwroot\images\logos\" />
+    <Folder Include="wwwroot\images\maps\" />
   </ItemGroup>
 
 </Project>

@@ -7,15 +7,15 @@
     <Topbar NavigateTo="/firmaliste"/>
     <div class="firmadetaljer">
         <div class="firmanavn-row">
-            <h2>@selectedFirma.Navn</h2>
+            <h2>@selectedFirma.Name</h2>
             <img class="logo" src="@selectedFirma.Logo" alt="Firmalogo"/>
         </div>
-        <p><strong>E-post:</strong> @selectedFirma.Epost</p>
-        <p><strong>Telefon (+47):</strong> @selectedFirma.Telefon</p>
+        <p><strong>E-post:</strong> @selectedFirma.Email</p>
+        <p><strong>Telefon (+47):</strong> @selectedFirma.Phone</p>
         <div class="map-section">
             <h4>Finn veien:</h4>
-            <p><strong>Etasje:</strong> @selectedFirma.Etasje. @selectedFirma.Info</p>
-            <img src="@selectedFirma.Kart" alt="Kart over kontorplassering"/>
+            <p><strong>Etasje:</strong> @selectedFirma.Floor. @selectedFirma.Info</p>
+            <img src="@selectedFirma.Map" alt="Kart over kontorplassering"/>
         </div>
 
         <AuthorizeView>

@@ -7,43 +7,32 @@ namespace RG15.Client.Components.Pages;
 
 public partial class Firmaliste : ComponentBase
 {
-    [Inject]
-    public FirmaHttpClient Http { get; set; }
+    [Inject] public CompanyHttpClient Http { get; set; }
+    [Inject] public CompanyStateContainer CompanyState { get; set; }
+    [Inject] public NavigationManager Navigation { get; set; }
 
-    [Inject]
-    public FirmaStateContainer FirmaState { get; set; }
-
-    [Inject]
-    public NavigationManager Navigation { get; set; }
-
-    private List<Firma> filteredFirmaer = [];
-    private bool loadError = false;
+    public List<Company> filteredFirmaer = [];
 
     protected override async Task OnInitializedAsync()
     {
-        try
-        {
-            FirmaState.Values = await Http.GetFirmaAsync();
-            filteredFirmaer = FirmaState.Values;
-        }
-        catch
-        {
-            loadError = true;
-        }
+        CompanyState.Values = await Http.GetCompaniesAsync();
+        filteredFirmaer = await Http.GetCompaniesAsync();
+        StateHasChanged();
     }
 
     private void AddFirma() => Navigation.NavigateTo("/addfirma");
-    private void VisFirmainfo(Firma firma)
+    private void VisFirmainfo(Company company)
     {
-        FirmaState.SetValue(firma);
-        Navigation.NavigateTo($"/{firma.Id}");
+        CompanyState.SetValue(company);
+        Navigation.NavigateTo($"/{company.Id}");
+        StateHasChanged();
     }
 
     private void SearchFirma(string query)
     {
         filteredFirmaer = [..
-            FirmaState.Values
-                .Where(f => f.Navn.Contains(query, StringComparison.OrdinalIgnoreCase))
+            CompanyState.Values
+                .Where(f => f.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
         ];
     }
 }

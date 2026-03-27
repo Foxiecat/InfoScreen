@@ -3,28 +3,28 @@ using Microsoft.AspNetCore.Components.Forms;
 
 namespace RG15.Client.Models;
 
-public class FirmaRequest
+public class CompanyRequest
 {
     [Required(ErrorMessage = "Firma navn er påkrevd!")]
-    public string? Navn { get; set; }
+    public string? Name { get; set; }
 
     [Required(ErrorMessage = "Etasje er påkrevd!")]
-    public string? Etasje { get; set; }
+    public string? Floor { get; set; }
 
     [Required(ErrorMessage = "Info om hvor firmaet er i byggningen er påkrevd!")]
     public string? Info { get; set; }
 
     [Required(ErrorMessage = "E-post er påkrevd!")]
     [EmailAddress(ErrorMessage = "Ugyldig E-postadresse")]
-    public string? Epost { get; set; }
+    public string? Email { get; set; }
 
     [Required(ErrorMessage = "Telefon nummer er påkrevd!")]
     [Phone]
-    public string? Telefon { get; set; }
+    public string? Phone { get; set; }
 
     [Required(ErrorMessage = "Logo er påkrevd!")]
-    public IBrowserFile? Logo { get; set; }
+    public string? Logo { get; set; }
 
     [Required(ErrorMessage = "Kart bilde er påkrevd!")]
-    public IBrowserFile? Kart { get; set; }
+    public string? Map { get; set; }
 }

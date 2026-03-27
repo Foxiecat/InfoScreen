@@ -1,3 +1,10 @@
 @inject NavigationManager Navigation
 
-<button class="login-button" OnClick="@{Navigation.NavigateTo("/login")}">Logg inn</button>
+<button class="login-button" @onclick="NavigateToLogin">Logg inn</button>
+
+@code {
+    private void NavigateToLogin()
+    {
+        Navigation.NavigateTo("/loggin");
+    }
+}

@@ -8,15 +8,15 @@
     <Topbar NavigateTo="/" ShowSearch="true" OnSearch="SearchFirma" />
 </div>
 <div class="grid">
-    @if (FirmaState.LoadError)
+    @if (CompanyState.LoadError)
     {
         <p>Kunne ikke laste firmaene. Prøv igjen senere.</p>
     }
     else
     {
-        @foreach (Firma firma in filteredFirmaer)
+        @foreach (Company firma in filteredFirmaer)
         {
-            <FirmaKort Firma="@firma" OnClick="VisFirmainfo" />
+            <FirmaKort Company="@firma" OnClick="VisFirmainfo" />
         }
     }
 </div>

@@ -2,20 +2,20 @@ using RG15.Client.Models;
 
 namespace RG15.Client.Containers;
 
-public class FirmaStateContainer
+public class CompanyStateContainer
 {
-    public Firma? Value { get; set; }
-    public List<Firma> Values { get; set; } = [];
+    public Company? Value { get; set; }
+    public List<Company> Values { get; set; } = [];
     public bool LoadError { get; set; } = false;
     public event Action? onChanged;
 
-    public void SetValue(Firma value)
+    public void SetValue(Company value)
     {
         Value = value;
         onChanged?.Invoke();
     }
 
-    public void SetList(List<Firma> values)
+    public void SetList(List<Company> values)
     {
         Values = values;
         onChanged?.Invoke();

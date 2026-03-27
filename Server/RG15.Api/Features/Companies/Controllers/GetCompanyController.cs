@@ -1,0 +1,47 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using RG15.Api.Database;
+using RG15.Api.Features.Companies.DTOs;
+using RG15.Api.Features.Companies.Interfaces;
+
+namespace RG15.Api.Features.Companies.Controllers;
+
+[ApiController]
+[Route("api/Company")]
+public class GetCompanyController(
+    AppDbContext dbContext,
+    ICompanyMapper mapper,
+    ILogger<GetCompanyController> logger
+) : ControllerBase
+{
+    [AllowAnonymous]
+    [HttpGet("{id:guid}", Name = "GetFirmaByIdAsync")]
+    public async Task<IActionResult> GetByIdAsync(Guid id)
+    {
+        Company? response = await dbContext.Company.FirstOrDefaultAsync(firma => firma.Id == id);
+        if (response != null)
+            return Ok(response);
+
+        logger.LogWarning("Firma not found. Id: {FirmaId}", id);
+        return NotFound($"Firmaet du leter etter finnes ikke.");
+    }
+
+    [AllowAnonymous]
+    [HttpGet]
+    public async Task<IActionResult> GetAllAsync()
+    {
+        List<Company> response = await dbContext.Company
+            .OrderBy(firma => firma.Name)
+            .ToListAsync();
+
+        if (response.Count == 0)
+        {
+            logger.LogWarning("No firmaer found in database");
+            return Ok(new List<FirmaResponse>());
+        }
+
+        IEnumerable<FirmaResponse> result = response.Select(mapper.ToResponse);
+        return Ok(result);
+    }
+}

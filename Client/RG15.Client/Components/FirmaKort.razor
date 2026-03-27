@@ -1,15 +1,15 @@
 @rendermode InteractiveServer
 @using RG15.Client.Models
 
-<div class="firmakort" @onclick="() => OnClick.InvokeAsync(Firma)">
-    <img src="@Firma.Logo" class="kort-logo" alt="Logo"/>
+<div class="firmakort" @onclick="() => OnClick.InvokeAsync(Company)">
+    <img src="./@Company.Logo" class="kort-logo" alt="Logo"/>
     <div>
-        <strong>@Firma.Navn</strong><br />
-        Etasje: @Firma.Etasje
+        <strong>@Company.Name</strong><br />
+        Etasje: @Company.Floor
     </div>
 </div>
 
 @code {
-    [Parameter, EditorRequired] public Firma Firma { get; set; } = null!;
-    [Parameter] public EventCallback<Firma> OnClick { get; set; }
+    [Parameter, EditorRequired] public Company Company { get; set; } = null!;
+    [Parameter] public EventCallback<Company> OnClick { get; set; }
 }

@@ -3,6 +3,7 @@ using RG15.Client.Authentication;
 using RG15.Client.Components;
 using RG15.Client.Containers;
 using RG15.Client.HttpClients;
+using RG15.Client.Services;
 
 namespace RG15.Client;
 
@@ -15,6 +16,9 @@ public class Program
         builder.Services.AddRazorComponents()
             .AddInteractiveServerComponents();
 
+        builder.Services.AddScoped<ImageStorageService>();
+        builder.Services.AddScoped<CompanyStateContainer>();
+        builder.Services.AddScoped<AuthorizationMessageHandler>();
         builder.Services.AddScoped<CustomAuthenticationStateProvider>();
         builder.Services.AddScoped<AuthenticationStateProvider>(sp =>
             sp.GetRequiredService<CustomAuthenticationStateProvider>());
@@ -24,22 +28,18 @@ public class Program
 
         builder.Services.AddDataProtection();
 
-        builder.Services.AddScoped<AuthorizationMessageHandler>();
-
-        builder.Services.AddHttpClient<FirmaHttpClient>(client =>
-                client.BaseAddress = new Uri(builder.Configuration["ApiSettings:ApiUrl"]))
+        builder.Services.AddHttpClient<CompanyHttpClient>(client =>
+                client.BaseAddress = new Uri(builder.Configuration["ApiSettings:ApiBase"]))
             .AddHttpMessageHandler<AuthorizationMessageHandler>();
 
         builder.Services.AddHttpClient<AuthHttpClient>(client =>
-            client.BaseAddress = new Uri(builder.Configuration["ApiSettings:ApiUrl"]))
+            client.BaseAddress = new Uri(builder.Configuration["ApiSettings:ApiBase"]))
             .AddHttpMessageHandler<AuthorizationMessageHandler>();
-
-        builder.Services.AddScoped<FirmaStateContainer>();
 
         builder.Services.AddCors(options =>
         {
             options.AddDefaultPolicy(policy =>
-                policy.WithOrigins("http://localhost:5120") // your Blazor app's port
+                policy.WithOrigins("http://localhost:5120")
                     .AllowAnyHeader()
                     .AllowAnyMethod());
         });
