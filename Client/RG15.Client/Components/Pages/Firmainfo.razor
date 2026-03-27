@@ -1,96 +1,36 @@
 @page "/{id:guid}"
+@using Microsoft.AspNetCore.Components.Authorization
 @rendermode InteractiveServer
 
-@using Microsoft.AspNetCore.Components.Authorization
-@using RG15.Client.Containers
-@using RG15.Client.HttpClients
-@using RG15.Client.Models
-
-@inject FirmaHttpClient Http
-@inject FirmaStateContainer FirmaState
-@inject NavigationManager Navigation
-
-<div>
-    @if (selectedFirma != null)
-    {
-        <Topbar NavigateTo="/firmaliste"/>
-        <div class="firmadetaljer">
-            <div class="firmanavn-row">
-                <h2>@selectedFirma.Navn</h2>
-                <img class="logo" src="@selectedFirma.Logo" alt="Firmalogo"/>
-            </div>
-            <p><strong>E-post:</strong> @selectedFirma.Epost</p>
-            <p><strong>Telefon (+47):</strong> @selectedFirma.Telefon</p>
-            <div class="map-section">
-                <h4>Finn veien:</h4>
-                <p><strong>Etasje:</strong> @selectedFirma.Etasje. @selectedFirma.Info</p>
-                <img src="@selectedFirma.Kart" alt="Kart over kontorplassering"/>
-            </div>
-
-            <AuthorizeView>
-                <Authorized>
-                    <div class="button-row">
-                        <button @onclick="EditFirma"><span>Rediger Firma</span></button>
-                        <button @onclick="ShowConfirm"><span>Slett Firma</span></button>
-                        <Confirm @ref="_confirm" Caption="Vil Du Slette Firma?" OnConfirmed="DeleteFirma" />
-                    </div>
-                </Authorized>
-            </AuthorizeView>
+@if (selectedFirma != null)
+{
+    <Topbar NavigateTo="/firmaliste"/>
+    <div class="firmadetaljer">
+        <div class="firmanavn-row">
+            <h2>@selectedFirma.Navn</h2>
+            <img class="logo" src="@selectedFirma.Logo" alt="Firmalogo"/>
         </div>
-    }
-    else
-    {
-        <Topbar NavigateTo="/firmaliste"/>
-        <p>Laster...</p>
-    }
+        <p><strong>E-post:</strong> @selectedFirma.Epost</p>
+        <p><strong>Telefon (+47):</strong> @selectedFirma.Telefon</p>
+        <div class="map-section">
+            <h4>Finn veien:</h4>
+            <p><strong>Etasje:</strong> @selectedFirma.Etasje. @selectedFirma.Info</p>
+            <img src="@selectedFirma.Kart" alt="Kart over kontorplassering"/>
+        </div>
+
+        <AuthorizeView>
+            <Authorized>
+                <div class="button-row">
+                    <button @onclick="EditFirma"><span>Rediger Firma</span></button>
+                    <button @onclick="ShowConfirm"><span>Slett Firma</span></button>
+                    <Confirm @ref="_confirm" Caption="Vil Du Slette Firma?" OnConfirmed="DeleteFirma" />
+                </div>
+            </Authorized>
+        </AuthorizeView>
     </div>
-
-    @code {
-    [Parameter] public Guid Id { get; set; }
-    private Confirm _confirm;
-    private Firma? selectedFirma;
-
-    protected override async Task OnInitializedAsync()
-    {
-        selectedFirma = FirmaState.Value;
-
-        if (selectedFirma == null || selectedFirma.Id != Id)
-        {
-            selectedFirma = await Http.GetFirmaByIdAsync(Id);
-            if (selectedFirma != null)
-            {
-                FirmaState.SetValue(selectedFirma);
-            }
-        }
-    }
-
-    private void ShowConfirm() => _confirm.Show();
-
-    public void RedirectToFirmaliste()
-    {
-        FirmaState.Value = null;
-        Navigation.NavigateTo("/firmaliste");
-    }
-
-    private void EditFirma()
-    {
-        Navigation.NavigateTo($"/edit/{selectedFirma.Id}");
-    }
-
-    private async Task DeleteFirma()
-    {
-        HttpResponseMessage success = await Http.DeleteFirmaAsync(Id);
-        if (success.IsSuccessStatusCode)
-        {
-            RedirectToFirmaliste();
-        }
-        else
-        {
-            string error = await success.Content.ReadAsStringAsync();
-
-            Console.WriteLine($"Failed to delete Firma: {success.StatusCode}");
-            Console.WriteLine($"Reason: {success.ReasonPhrase}");
-            Console.WriteLine($"Details: {error}");
-        }
-    }
+}
+else
+{
+    <Topbar NavigateTo="/firmaliste"/>
+    <p>Laster...</p>
 }

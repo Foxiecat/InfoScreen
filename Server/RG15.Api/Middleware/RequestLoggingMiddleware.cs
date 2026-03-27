@@ -14,15 +14,15 @@ public class RequestLoggingMiddleware(ILogger<RequestLoggingMiddleware> logger) 
         {
             await next(context);
             
-            var duration = DateTime.UtcNow - startTime;
-            var logLevel = context.Response.StatusCode >= 400 ? LogLevel.Warning : LogLevel.Information;
-            logger.Log(logLevel, "Completed {Method} {Path} with {StatusCode} in {Duration}ms", 
+            TimeSpan duration = DateTime.UtcNow - startTime;
+            LogLevel logLevel = context.Response.StatusCode >= 400 ? LogLevel.Warning : LogLevel.Information;
+            logger.Log(logLevel, "Completed {Method} {Path} with {StatusCode} in {Duration}ms",
                 context.Request.Method, context.Request.Path, context.Response.StatusCode, duration.TotalMilliseconds);
         }
         catch (Exception ex)
         {
             var duration = DateTime.UtcNow - startTime;
-            logger.LogError(ex, "Failed {Method} {Path} after {Duration}ms", 
+            logger.LogError(ex, "Failed {Method} {Path} after {Duration}ms",
                 context.Request.Method, context.Request.Path, duration.TotalMilliseconds);
             throw;
         }

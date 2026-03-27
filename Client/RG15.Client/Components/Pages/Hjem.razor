@@ -1,8 +1,4 @@
 @page "/"
-@using Microsoft.AspNetCore.Components.Authorization
-@using RG15.Client.Authentication
-@inject CustomAuthenticationStateProvider AuthProvider
-@inject  NavigationManager Navigation
 
 <div>
     <div class="frontpage_headline">
@@ -11,17 +7,3 @@
     <SliderComponent Images="@sliderImages" OnClick="RedirectToFirmaliste" />
     <button @onclick="RedirectToFirmaliste" class="frontpage_btn">Her for å besøke noen?</button>
 </div>
-
-@code {
-    private List<string> sliderImages = ["gfx/sliderimg3.png", "gfx/sliderimg2.png"];
-
-    private async Task Logout()
-    {
-        await AuthProvider.Logout();
-    }
-
-    public void RedirectToFirmaliste()
-    {
-        Navigation.NavigateTo("/firmaliste");
-    }
-}

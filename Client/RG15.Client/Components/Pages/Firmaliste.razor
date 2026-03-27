@@ -1,13 +1,8 @@
 @page "/firmaliste"
 @rendermode InteractiveServer
-@using Microsoft.AspNetCore.Components.Authorization
-@using RG15.Client.Containers
-@using RG15.Client.HttpClients
-@using RG15.Client.Models
 
-@inject FirmaHttpClient Http
-@inject FirmaStateContainer FirmaState
-@inject NavigationManager Navigation
+@using Microsoft.AspNetCore.Components.Authorization
+@using RG15.Client.Models
 
 <div>
     <Topbar NavigateTo="/" ShowSearch="true" OnSearch="SearchFirma" />
@@ -29,40 +24,7 @@
 <AuthorizeView>
     <Authorized>
         <div class="button-row">
-            <button @onclick="AddFirma"><span>Ny Firma</span></button>
+            <button @onclick="AddFirma"><span>Nytt Firma</span></button>
         </div>
     </Authorized>
 </AuthorizeView>
-@code {
-
-    private List<Firma> filteredFirmaer = [];
-    private bool loadError = false;
-
-    protected override async Task OnInitializedAsync()
-    {
-        try
-        {
-            FirmaState.Values = await Http.GetFirmaAsync();
-            filteredFirmaer = FirmaState.Values;
-        }
-        catch
-        {
-            loadError = true;
-        }
-    }
-
-    private void AddFirma() => Navigation.NavigateTo("/addfirma");
-    private void VisFirmainfo(Firma firma)
-    {
-        FirmaState.SetValue(firma);
-        Navigation.NavigateTo($"/{firma.Id}");
-    }
-
-    private void SearchFirma(string query)
-    {
-        filteredFirmaer = [..
-            FirmaState.Values
-            .Where(f => f.Navn.Contains(query, StringComparison.OrdinalIgnoreCase))
-        ];
-    }
-}

@@ -1,10 +1,6 @@
 @inject NavigationManager Navigation
 
-<button class="register-button" @onclick="NavigateToRegister">Registrer</button>
-
-@code {
-    private void NavigateToRegister()
-    {
-        Navigation.NavigateTo("/register");
-    }
-}
+<button class="register-button"
+        Onclick="@{ Navigation.NavigateTo("/register")}">
+    Registrer
+</button>

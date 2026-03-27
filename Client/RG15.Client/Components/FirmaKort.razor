@@ -2,7 +2,7 @@
 @using RG15.Client.Models
 
 <div class="firmakort" @onclick="() => OnClick.InvokeAsync(Firma)">
-    <img src="@Firma.Logo" class="kort-logo" />
+    <img src="@Firma.Logo" class="kort-logo" alt="Logo"/>
     <div>
         <strong>@Firma.Navn</strong><br />
         Etasje: @Firma.Etasje
@@ -10,6 +10,6 @@
 </div>
 
 @code {
-    [Parameter, EditorRequired] public Firma Firma { get; set; } = default!;
+    [Parameter, EditorRequired] public Firma Firma { get; set; } = null!;
     [Parameter] public EventCallback<Firma> OnClick { get; set; }
 }

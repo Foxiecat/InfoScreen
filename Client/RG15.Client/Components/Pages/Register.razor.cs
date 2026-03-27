@@ -1,0 +1,68 @@
+using Microsoft.AspNetCore.Components;
+using RG15.Client.HttpClients;
+
+namespace RG15.Client.Components.Pages;
+
+public partial class Register : ComponentBase
+{
+    [Inject]
+    public AuthHttpClient AuthClient { get; set; }
+
+    [Inject]
+    public NavigationManager Navigation { get; set; }
+
+    private string username = "";
+    private string password = "";
+    private string confirmPassword = "";
+    private string? errorMessage;
+    private string? successMessage;
+    private bool isLoading = false;
+
+    private async Task HandleRegister()
+    {
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+        {
+            errorMessage = "Vennligst fyll ut alle felt!";
+            return;
+        }
+
+        if (password != confirmPassword)
+        {
+            errorMessage = "Passordene er ikke like!";
+            return;
+        }
+
+        isLoading = true;
+        errorMessage = null;
+        successMessage = null;
+
+        try
+        {
+            bool success = await AuthClient.RegisterAsync(username, password);
+
+            if (success)
+            {
+                successMessage = "Registrering vellykket! Du kan nå logge inn.";
+                username = "";
+                password = "";
+                confirmPassword = "";
+
+                await Task.Delay(2000);
+                Navigation.NavigateTo("/firmaliste");
+            }
+            else
+            {
+                errorMessage = "Registrering feilet. Brukernavnet kan være opptatt.";
+            }
+        }
+        // TODO: Add more specific catch exceptions here if they are found
+        catch (Exception ex)
+        {
+            errorMessage = $"Noe gikk galt: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}
