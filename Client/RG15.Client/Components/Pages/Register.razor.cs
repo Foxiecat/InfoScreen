@@ -11,12 +11,23 @@ public partial class Register : ComponentBase
     [Inject]
     public NavigationManager Navigation { get; set; } = null!;
 
+    [Inject]
+    public IConfiguration Configuration { get; set; } = null!;
+
     private string username = "";
     private string password = "";
     private string confirmPassword = "";
     private string? errorMessage;
     private string? successMessage;
     private bool isLoading = false;
+
+    protected override void OnInitialized()
+    {
+        if (Configuration.GetValue<bool>("UiSettings:KioskMode"))
+        {
+            Navigation.NavigateTo("/", forceLoad: true);
+        }
+    }
 
     private async Task HandleRegister()
     {

@@ -15,11 +15,15 @@ public partial class Firmainfo : ComponentBase
 
     [Inject]
     NavigationManager Navigation { get; set; } = null!;
+    
+    [Inject]
+    IConfiguration Configuration { get; set; } = null!;
 
     [Parameter]
     public Guid Id { get; set; }
     private Confirm? _confirm;
     private Company? selectedFirma;
+    private bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
 
     protected override async Task OnInitializedAsync()
     {
@@ -27,7 +31,15 @@ public partial class Firmainfo : ComponentBase
 
         if (selectedFirma == null || selectedFirma.Id != Id)
         {
-            selectedFirma = await Http.GetCompanyByIdAsync(Id);
+            try
+            {
+                selectedFirma = await Http.GetCompanyByIdAsync(Id);
+            }
+            catch
+            {
+                selectedFirma = null;
+            }
+
             if (selectedFirma != null)
             {
                 CompanyState.SetValue(selectedFirma);

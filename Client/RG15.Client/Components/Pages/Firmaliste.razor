@@ -21,10 +21,13 @@
     }
 </div>
 
-<AuthorizeView>
-    <Authorized>
-        <div class="button-row">
-            <button @onclick="AddFirma"><span>Nytt Firma</span></button>
-        </div>
-    </Authorized>
-</AuthorizeView>
+@if (!IsKioskMode)
+{
+    <AuthorizeView>
+        <Authorized>
+            <div class="button-row">
+                <button @onclick="AddFirma"><span>Nytt Firma</span></button>
+            </div>
+        </Authorized>
+    </AuthorizeView>
+}

@@ -6,10 +6,13 @@ namespace RG15.Client.Components;
 public partial class Topbar
 {
     [Inject]
-    public CustomAuthenticationStateProvider AuthProvider { get; set; }
+    public CustomAuthenticationStateProvider AuthProvider { get; set; } = null!;
 
     [Inject]
-    public NavigationManager Navigation { get; set; }
+    public NavigationManager Navigation { get; set; } = null!;
+
+    [Inject]
+    public IConfiguration Configuration { get; set; } = null!;
 
     [Parameter, EditorRequired]
     public string NavigateTo { get; set; }
@@ -22,6 +25,8 @@ public partial class Topbar
 
     [Parameter]
     public EventCallback<string> OnSearch { get; set; }
+
+    private bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
 
     private async Task Tilbake()
     {

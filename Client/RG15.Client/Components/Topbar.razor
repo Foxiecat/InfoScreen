@@ -2,12 +2,15 @@
 
 <div class="topbar">
     <button class="tilbake" @onclick="Tilbake">←</button>
-    <AuthorizeView>
-        <Authorized>
-            <button @onclick="Logout"><span>Logg ut</span></button>
-            <RegisterButton />
-        </Authorized>
-    </AuthorizeView>
+    @if (!IsKioskMode)
+    {
+        <AuthorizeView>
+            <Authorized>
+                <button @onclick="Logout"><span>Logg ut</span></button>
+                <RegisterButton />
+            </Authorized>
+        </AuthorizeView>
+    }
     @if (ShowSearch)
     {
         <input placeholder="Søk firma..." @oninput="SearchFirma"/>

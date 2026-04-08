@@ -9,11 +9,20 @@ public partial class AdminLogin : ComponentBase
     [Inject] public AuthHttpClient AuthClient { get; set; } = null!;
     [Inject] public NavigationManager Navigation { get; set; } = null!;
     [Inject] public CustomAuthenticationStateProvider AuthProvider { get; set; } = null!;
+    [Inject] public IConfiguration Configuration { get; set; } = null!;
 
     private string username = "";
     private string password = "";
     private string? errorMessage;
     private bool isLoading = false;
+    
+    protected override void OnInitialized()
+    {
+        if (Configuration.GetValue<bool>("UiSettings:KioskMode"))
+        {
+            Navigation.NavigateTo("/", forceLoad: true);
+        }
+    }
 
     private async Task HandleLogin()
     {

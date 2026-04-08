@@ -7,7 +7,7 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: "Developer"
-      SA_PASSWORD: ${SA_PASSWORD:-ChangeThisPassword1!}
+      SA_PASSWORD: ${SA_PASSWORD:-ChangeThisPassword_123!}
     volumes:
       - sql-volume:/var/opt/mssql
     healthcheck:

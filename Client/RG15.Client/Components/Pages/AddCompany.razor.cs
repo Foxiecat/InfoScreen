@@ -12,8 +12,17 @@ public partial class AddCompany : ComponentBase
     [Inject] private ImageStorageService ImageStorage { get; set; } = null!;
     [Inject] private NavigationManager Navigation { get; set; } = null!;
     [Inject] private ILogger<AddCompany> Logger { get; set; } = null!;
+    [Inject] private IConfiguration Configuration { get; set; } = null!;
 
     private CompanyRequest Request = new();
+
+    protected override void OnInitialized()
+    {
+        if (Configuration.GetValue<bool>("UiSettings:KioskMode"))
+        {
+            Navigation.NavigateTo("/firmaliste", forceLoad: true);
+        }
+    }
 
     private async Task OnValidSubmit()
     {

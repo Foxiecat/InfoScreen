@@ -18,15 +18,18 @@
             <img src="@ToAbsolutePath(selectedFirma.Map)" alt="Kart over kontorplassering"/>
         </div>
 
-        <AuthorizeView>
-            <Authorized>
-                <div class="button-row">
-                    <button @onclick="EditFirma"><span>Rediger Firma</span></button>
-                    <button @onclick="ShowConfirm"><span>Slett Firma</span></button>
-                    <Confirm @ref="_confirm" Caption="Vil Du Slette Firma?" OnConfirmed="DeleteFirma" />
-                </div>
-            </Authorized>
-        </AuthorizeView>
+        @if (!IsKioskMode)
+        {
+            <AuthorizeView>
+                <Authorized>
+                    <div class="button-row">
+                        <button @onclick="EditFirma"><span>Rediger Firma</span></button>
+                        <button @onclick="ShowConfirm"><span>Slett Firma</span></button>
+                        <Confirm @ref="_confirm" Caption="Vil Du Slette Firma?" OnConfirmed="DeleteFirma" />
+                    </div>
+                </Authorized>
+            </AuthorizeView>
+        }
     </div>
 }
 else

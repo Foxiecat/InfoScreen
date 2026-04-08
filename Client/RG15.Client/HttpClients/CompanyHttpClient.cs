@@ -15,13 +15,29 @@ public class CompanyHttpClient(
 
     public async Task<List<Company>> GetCompaniesAsync()
     {
-        List<Company>? companies = await httpClient.GetFromJsonAsync<List<Company>>($"{BaseUrl}/api/Company");
-        return companies ?? [];
+        try
+        {
+            List<Company>? companies = await httpClient.GetFromJsonAsync<List<Company>>($"{BaseUrl}/api/Company");
+            return companies ?? [];
+        }
+        catch (HttpRequestException ex)
+        {
+            logger.LogError(ex, "Could not reach API when loading company list.");
+            return [];
+        }
     }
 
     public async Task<Company?> GetCompanyByIdAsync(Guid id)
     {
-        return await httpClient.GetFromJsonAsync<Company>($"{BaseUrl}/api/Company/{id}");
+        try
+        {
+            return await httpClient.GetFromJsonAsync<Company>($"{BaseUrl}/api/Company/{id}");
+        }
+        catch (HttpRequestException ex)
+        {
+            logger.LogError(ex, "Could not reach API when loading company with id {CompanyId}.", id);
+            return null;
+        }
     }
 
     public async Task<HttpResponseMessage> CreateCompanyAsync(Company company)

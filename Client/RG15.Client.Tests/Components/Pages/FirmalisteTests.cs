@@ -81,7 +81,15 @@ public class FirmalisteTests : TestContext
     private CompanyStateContainer SetupServices(List<Company> companies)
     {
         var state = new CompanyStateContainer();
+        IConfiguration configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["UiSettings:KioskMode"] = "false"
+            })
+            .Build();
+
         Services.AddSingleton(state);
+        Services.AddSingleton(configuration);
         Services.AddSingleton(CreateCompanyHttpClient(companies));
         return state;
     }

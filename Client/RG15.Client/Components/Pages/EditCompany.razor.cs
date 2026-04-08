@@ -13,6 +13,7 @@ public partial class EditCompany
     [Inject] CompanyStateContainer CompanyState { get; set; } = null!;
     [Inject] NavigationManager Navigation { get; set; } = null!;
     [Inject] private ImageStorageService ImageStorage { get; set; } = null!;
+    [Inject] private IConfiguration Configuration { get; set; } = null!;
 
     [Parameter] public Guid Id { get; set; }
     public CompanyRequest Request = new();
@@ -20,6 +21,12 @@ public partial class EditCompany
 
     protected override async Task OnInitializedAsync()
     {
+        if (Configuration.GetValue<bool>("UiSettings:KioskMode"))
+        {
+            Navigation.NavigateTo("/firmaliste", forceLoad: true);
+            return;
+        }
+
         CompanyState.Value ??= await Http.GetCompanyByIdAsync(Id);
         if (CompanyState.Value is null)
         {
