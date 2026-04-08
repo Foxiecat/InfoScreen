@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Client/">
+    <Project Path="Client/RG15.Client.Tests/RG15.Client.Tests.csproj" />
+  </Folder>
   <Project Path="Client/RG15.Client/RG15.Client.csproj" />
   <Project Path="Server/RG15.Api/RG15.Api.csproj" />
 </Solution>
