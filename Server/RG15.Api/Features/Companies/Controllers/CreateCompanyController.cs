@@ -33,7 +33,7 @@ public partial class CreateCompanyController(
 
         LogCompanyCreatedWithIdNameAdmin(logger, company.Id, company.Name, User.Identity?.Name);
         FirmaResponse response = mapper.ToResponse(company);
-        return CreatedAtRoute("GetFirmaByIdAsync", new { id = response.Id }, response);
+        return CreatedAtRoute("GetCompanyByIdAsync", new { id = response.Id }, response);
     }
 
 

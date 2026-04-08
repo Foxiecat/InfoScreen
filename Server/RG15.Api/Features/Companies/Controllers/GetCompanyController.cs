@@ -16,14 +16,14 @@ public class GetCompanyController(
 ) : ControllerBase
 {
     [AllowAnonymous]
-    [HttpGet("{id:guid}", Name = "GetFirmaByIdAsync")]
+    [HttpGet("{id:guid}", Name = "GetCompanyByIdAsync")]
     public async Task<IActionResult> GetByIdAsync(Guid id)
     {
         Company? response = await dbContext.Company.FirstOrDefaultAsync(firma => firma.Id == id);
         if (response != null)
             return Ok(response);
 
-        logger.LogWarning("Firma not found. Id: {FirmaId}", id);
+        logger.LogWarning("Company not found. Id: {FirmaId}", id);
         return NotFound($"Firmaet du leter etter finnes ikke.");
     }
 
@@ -37,7 +37,7 @@ public class GetCompanyController(
 
         if (response.Count == 0)
         {
-            logger.LogWarning("No firmaer found in database");
+            logger.LogWarning("No companies found in database");
             return Ok(new List<FirmaResponse>());
         }
 
