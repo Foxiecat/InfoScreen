@@ -1,11 +1,4 @@
-using System.Data;
-using System.Text;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Http.Features;
-using Microsoft.IdentityModel.Tokens;
 using RG15.Api.Extensions;
-using RG15.Api.Features.Auth;
-using RG15.Api.Features.Auth.Interfaces;
 using RG15.Api.Middleware;
 using Scalar.AspNetCore;
 using Serilog;
@@ -42,6 +35,7 @@ public class Program
 
 
         var app = builder.Build();
+        app.ApplyMigrationsAndSeedDataAsync().GetAwaiter().GetResult();
 
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
