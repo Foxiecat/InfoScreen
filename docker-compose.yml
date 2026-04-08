@@ -10,6 +10,27 @@ services:
       SA_PASSWORD: "Password1_"
     volumes:
       - sql-volume:/var/opt/mssql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$${SA_PASSWORD}" -C -Q "SELECT 1" || exit 1',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
     restart: unless-stopped
+
+  mssql-init:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: mssql-init-container
+    depends_on:
+      sql-server:
+        condition: service_healthy
+    volumes:
+      - ./Database:/scripts
+    entrypoint: /opt/mssql-tools18/bin/sqlcmd -S sql-server -U sa -P "Password1_" -C -d master -i /scripts/insert_companies.sql
+
 volumes:
   sql-volume:
