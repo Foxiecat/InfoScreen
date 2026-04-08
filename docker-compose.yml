@@ -7,7 +7,7 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: "Developer"
-      SA_PASSWORD: "Password1_"
+      SA_PASSWORD: ${SA_PASSWORD:-ChangeThisPassword1!}
     volumes:
       - sql-volume:/var/opt/mssql
     healthcheck:
@@ -30,7 +30,11 @@ services:
         condition: service_healthy
     volumes:
       - ./Database:/scripts
-    entrypoint: /opt/mssql-tools18/bin/sqlcmd -S sql-server -U sa -P "Password1_" -C -d master -i /scripts/insert_companies.sql
+    environment:
+      SA_PASSWORD: ${SA_PASSWORD:-ChangeThisPassword1!}
+    entrypoint: >-
+      /bin/bash -c '/opt/mssql-tools18/bin/sqlcmd -S sql-server -U sa -P "$$SA_PASSWORD" -C -Q "IF DB_ID(N''RG15Db'') IS NULL CREATE DATABASE [RG15Db];"
+      && /opt/mssql-tools18/bin/sqlcmd -S sql-server -U sa -P "$$SA_PASSWORD" -C -d RG15Db -i /scripts/insert_companies.sql'
 
 volumes:
   sql-volume:
