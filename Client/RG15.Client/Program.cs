@@ -29,17 +29,18 @@ public class Program
         builder.Services.AddDataProtection();
 
         builder.Services.AddHttpClient<CompanyHttpClient>(client =>
-                client.BaseAddress = new Uri(builder.Configuration["ApiSettings:ApiBase"]))
+                client.BaseAddress = new Uri(builder.Configuration["ApiSettings:BaseUrl"]))
             .AddHttpMessageHandler<AuthorizationMessageHandler>();
 
         builder.Services.AddHttpClient<AuthHttpClient>(client =>
-            client.BaseAddress = new Uri(builder.Configuration["ApiSettings:ApiBase"]))
+            client.BaseAddress = new Uri(builder.Configuration["ApiSettings:BaseUrl"]))
             .AddHttpMessageHandler<AuthorizationMessageHandler>();
 
         builder.Services.AddCors(options =>
         {
+            // TODO: Add Origin URL to docker compose
             options.AddDefaultPolicy(policy =>
-                policy.WithOrigins("http://localhost:5120")
+                policy.WithOrigins("http://localhost:8080")
                     .AllowAnyHeader()
                     .AllowAnyMethod());
         });

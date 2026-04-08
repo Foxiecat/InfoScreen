@@ -1,9 +1,24 @@
 .phone {
-    width: 710px;
-    height: 1450px;
+    width: min(710px, 100vw);
+    height: min(1450px, 100dvh);
     border: 1px solid #ccc;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
     background-color: white;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
     position: relative;
+}
+
+main {
+    min-height: 100%;
+}
+
+@media (max-width: 710px) {
+    .phone {
+        border: none;
+        box-shadow: none;
+    }
 }

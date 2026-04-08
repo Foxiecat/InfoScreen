@@ -4,6 +4,8 @@ body {
     background-color: #f9f9f9;
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100vh;
+    align-items: flex-start;
+    min-height: 100dvh;
+    overflow-y: auto;
+    touch-action: pan-y;
 }

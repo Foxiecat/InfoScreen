@@ -2,7 +2,7 @@
 @using RG15.Client.Models
 
 <div class="firmakort" @onclick="() => OnClick.InvokeAsync(Company)">
-    <img src="./@Company.Logo" class="kort-logo" alt="Logo"/>
+    <img src="@Company.Logo" class="kort-logo" alt="Logo"/>
     <div>
         <strong>@Company.Name</strong><br />
         Etasje: @Company.Floor

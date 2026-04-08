@@ -1,8 +1,12 @@
-<div class="slider" id="slider">
-    <div class="slides" style="transform: translateX(-@(_currentIndex * SlideWidth)px); transition: transform 0.5s ease;">
+<div class="slider" id="slider"
+     @ontouchstart="HandleTouchStart"
+     @ontouchmove="HandleTouchMove"
+     @ontouchend="HandleTouchEnd"
+     @ontouchcancel="HandleTouchCancel">
+    <div class="slides" style="transform: @SlideTransform; transition: transform 0.5s ease;">
         @foreach (string src in Images)
         {
-            <img src="@src" @onclick="OnClick" />
+            <img src="@src" @onclick="HandleImageClick" />
         }
     </div>
 </div>

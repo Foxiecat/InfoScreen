@@ -10,36 +10,36 @@ public class CompanyHttpClient(
     ILogger<CompanyHttpClient> logger,
     IConfiguration configuration)
 {
-    private string ApiBase => configuration["ApiSettings:ApiBase"]
+    private string BaseUrl => configuration["ApiSettings:BaseUrl"]
         ?? throw new InvalidOperationException("ApiBase is not configured");
 
     public async Task<List<Company>> GetCompaniesAsync()
     {
-        List<Company>? companies = await httpClient.GetFromJsonAsync<List<Company>>($"{ApiBase}/api/Company");
+        List<Company>? companies = await httpClient.GetFromJsonAsync<List<Company>>($"{BaseUrl}/api/Company");
         return companies ?? [];
     }
 
     public async Task<Company?> GetCompanyByIdAsync(Guid id)
     {
-        return await httpClient.GetFromJsonAsync<Company>($"{ApiBase}/api/Company/{id}");
+        return await httpClient.GetFromJsonAsync<Company>($"{BaseUrl}/api/Company/{id}");
     }
 
     public async Task<HttpResponseMessage> CreateCompanyAsync(Company company)
     {
         await AttachTokenAsync();
-        return await httpClient.PostAsJsonAsync($"{ApiBase}/api/Company", company);
+        return await httpClient.PostAsJsonAsync($"{BaseUrl}/api/Company", company);
     }
 
     public async Task<HttpResponseMessage> UpdateCompanyAsync(Guid id, Company company)
     {
         await AttachTokenAsync();
-        return await httpClient.PutAsJsonAsync($"{ApiBase}/api/Company/{id}", company);
+        return await httpClient.PutAsJsonAsync($"{BaseUrl}/api/Company/{id}", company);
     }
 
     public async Task<HttpResponseMessage> DeleteCompanyAsync(Guid id)
     {
         await AttachTokenAsync();
-        return await httpClient.DeleteAsync($"{ApiBase}/api/Company/{id}");
+        return await httpClient.DeleteAsync($"{BaseUrl}/api/Company/{id}");
     }
 
     private async Task AttachTokenAsync()

@@ -16,7 +16,7 @@ public partial class Firmaliste : ComponentBase
     protected override async Task OnInitializedAsync()
     {
         CompanyState.Values = await Http.GetCompaniesAsync();
-        filteredFirmaer = await Http.GetCompaniesAsync();
+        filteredFirmaer = CompanyState.Values;
         StateHasChanged();
     }
 

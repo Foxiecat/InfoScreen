@@ -1,4 +1,4 @@
-<EditForm Model="Request" OnValidSubmit="OnValidSubmit">
+<EditForm EditContext="_editContext" OnValidSubmit="OnValidSubmit">
     <DataAnnotationsValidator />
     <ValidationSummary />
 
@@ -8,7 +8,7 @@
             <InputText class="h2"
                        @bind-Value="Request.Name"
                        placeholder="Firma Navn"/>
-            <ValidationMessage For="() => Request.Name" />
+
             <div class="logo-section">
                 <div class="logo-upload-box">
                     @if (Request.Logo != null)
@@ -26,10 +26,11 @@
                     }
                     <div class="logo-overlay">&#9998; Endre</div>
                     <InputFile OnChange="HandleLogoChange" title=""/>
-                    <ValidationMessage For="() => Request.Logo"/>
                 </div>
             </div>
         </div>
+        <ValidationMessage For="() => Request.Name" />
+        <ValidationMessage For="() => Request.Logo"/>
 
         <div class="contact-section">
             <div class="field-row">
