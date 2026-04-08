@@ -6,9 +6,9 @@ namespace RG15.Client.Components.Pages;
 
 public partial class AdminLogin : ComponentBase
 {
-    [Inject] public AuthHttpClient AuthClient { get; set; }
-    [Inject] public NavigationManager Navigation { get; set; }
-    [Inject] public CustomAuthenticationStateProvider AuthProvider { get; set; }
+    [Inject] public AuthHttpClient AuthClient { get; set; } = null!;
+    [Inject] public NavigationManager Navigation { get; set; } = null!;
+    [Inject] public CustomAuthenticationStateProvider AuthProvider { get; set; } = null!;
 
     private string username = "";
     private string password = "";

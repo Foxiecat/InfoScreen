@@ -6,10 +6,10 @@ namespace RG15.Client.Components.Pages;
 public partial class Register : ComponentBase
 {
     [Inject]
-    public AuthHttpClient AuthClient { get; set; }
+    public AuthHttpClient AuthClient { get; set; } = null!;
 
     [Inject]
-    public NavigationManager Navigation { get; set; }
+    public NavigationManager Navigation { get; set; } = null!;
 
     private string username = "";
     private string password = "";
@@ -52,7 +52,7 @@ public partial class Register : ComponentBase
             }
             else
             {
-                errorMessage = "Registrering feilet. Brukernavnet kan være opptatt.";
+                errorMessage = "Registrering feilet. Brukernavnet kan være opptatt, eller du må logge inn som administrator.";
             }
         }
         // TODO: Add more specific catch exceptions here if they are found

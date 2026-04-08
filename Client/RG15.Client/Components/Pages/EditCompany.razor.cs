@@ -9,18 +9,23 @@ namespace RG15.Client.Components.Pages;
 
 public partial class EditCompany
 {
-    [Inject] CompanyHttpClient Http { get; set; }
-    [Inject] CompanyStateContainer CompanyState { get; set; }
-    [Inject] NavigationManager Navigation { get; set; }
+    [Inject] CompanyHttpClient Http { get; set; } = null!;
+    [Inject] CompanyStateContainer CompanyState { get; set; } = null!;
+    [Inject] NavigationManager Navigation { get; set; } = null!;
     [Inject] private ImageStorageService ImageStorage { get; set; } = null!;
 
     [Parameter] public Guid Id { get; set; }
     public CompanyRequest Request = new();
-    private Confirm _confirm;
+    private Confirm? _confirm;
 
     protected override async Task OnInitializedAsync()
     {
         CompanyState.Value ??= await Http.GetCompanyByIdAsync(Id);
+        if (CompanyState.Value is null)
+        {
+            Navigation.NavigateTo("/firmaliste");
+            return;
+        }
 
         Request.Name = CompanyState.Value.Name;
         Request.Floor = CompanyState.Value.Floor;
@@ -33,7 +38,7 @@ public partial class EditCompany
         StateHasChanged();
     }
 
-    private void ShowConfirm() => _confirm.Show();
+    private void ShowConfirm() => _confirm?.Show();
 
     private async Task OnValidSubmit()
     {

@@ -8,7 +8,7 @@ namespace RG15.Client.Components;
 
 public partial class FirmaForm : ComponentBase
 {
-    [Inject] public ImageStorageService ImageStorage { get; set; }
+    [Inject] public ImageStorageService ImageStorage { get; set; } = null!;
     [Parameter, EditorRequired] public CompanyRequest Request { get; set; } = null!;
     [Parameter] public EventCallback OnValidSubmit { get; set; }
     [Parameter] public string SubmitLabel { get; set; } = "Lagre";
@@ -44,4 +44,6 @@ public partial class FirmaForm : ComponentBase
             
         _editContext?.NotifyFieldChanged(_editContext.Field(nameof(Request.Map)));
     }
+
+    private static string ToAbsolutePath(string path) => $"/{path.TrimStart('/')}";
 }

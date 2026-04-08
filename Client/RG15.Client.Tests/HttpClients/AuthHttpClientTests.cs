@@ -26,7 +26,7 @@ public class AuthHttpClientTests
         });
 
         HttpClient httpClient = new(handler) { BaseAddress = new Uri("https://rg15.test/") };
-        AuthHttpClient sut = new(httpClient, null!);
+        AuthHttpClient sut = new(httpClient);
 
         var token = await sut.LoginAsync("admin", "secret");
 
@@ -47,10 +47,38 @@ public class AuthHttpClientTests
             Task.FromResult(new HttpResponseMessage(HttpStatusCode.Unauthorized)));
 
         HttpClient httpClient = new(handler) { BaseAddress = new Uri("https://rg15.test/") };
-        AuthHttpClient sut = new(httpClient, null!);
+        AuthHttpClient sut = new(httpClient);
 
         var token = await sut.LoginAsync("admin", "bad-password");
 
         Assert.Null(token);
+    }
+
+    [Fact]
+    public async Task RegisterAsync_ReturnsTrue_WhenApiReturnsSuccess()
+    {
+        FakeHttpMessageHandler handler = new((_, _) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)));
+
+        HttpClient httpClient = new(handler) { BaseAddress = new Uri("https://rg15.test/") };
+        AuthHttpClient sut = new(httpClient);
+
+        bool result = await sut.RegisterAsync("admin", "Password123!");
+
+        Assert.True(result);
+    }
+
+    [Fact]
+    public async Task RegisterAsync_ReturnsFalse_WhenApiReturnsUnauthorized()
+    {
+        FakeHttpMessageHandler handler = new((_, _) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.Unauthorized)));
+
+        HttpClient httpClient = new(handler) { BaseAddress = new Uri("https://rg15.test/") };
+        AuthHttpClient sut = new(httpClient);
+
+        bool result = await sut.RegisterAsync("admin", "Password123!");
+
+        Assert.False(result);
     }
 }

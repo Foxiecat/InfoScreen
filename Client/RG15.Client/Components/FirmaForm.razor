@@ -13,7 +13,7 @@
                 <div class="logo-upload-box">
                     @if (Request.Logo != null)
                     {
-                        <img src="./@Request.Logo" alt="Logo" class="logo-preview"/>
+                        <img src="@ToAbsolutePath(Request.Logo)" alt="Logo" class="logo-preview"/>
                     }
                     else
                     {
@@ -58,7 +58,7 @@
                 <div class="kart-upload-box">
                     @if (Request.Map != null)
                     {
-                        <img src="./@Request.Map" alt="Kart" class="kart-preview"/>
+                        <img src="@ToAbsolutePath(Request.Map)" alt="Kart" class="kart-preview"/>
                     }
                     else
                     {

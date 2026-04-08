@@ -8,17 +8,17 @@ namespace RG15.Client.Components.Pages;
 public partial class Firmainfo : ComponentBase
 {
     [Inject]
-    CompanyHttpClient Http { get; set; }
+    CompanyHttpClient Http { get; set; } = null!;
 
     [Inject]
-    CompanyStateContainer CompanyState { get; set; }
+    CompanyStateContainer CompanyState { get; set; } = null!;
 
     [Inject]
-    NavigationManager Navigation { get; set; }
+    NavigationManager Navigation { get; set; } = null!;
 
     [Parameter]
     public Guid Id { get; set; }
-    private Confirm _confirm;
+    private Confirm? _confirm;
     private Company? selectedFirma;
 
     protected override async Task OnInitializedAsync()
@@ -35,7 +35,7 @@ public partial class Firmainfo : ComponentBase
         }
     }
 
-    private void ShowConfirm() => _confirm.Show();
+    private void ShowConfirm() => _confirm?.Show();
 
     public void RedirectToFirmaliste()
     {
@@ -45,6 +45,11 @@ public partial class Firmainfo : ComponentBase
 
     private void EditFirma()
     {
+        if (selectedFirma is null)
+        {
+            return;
+        }
+
         Navigation.NavigateTo($"/edit/{selectedFirma.Id}");
     }
 
@@ -64,4 +69,6 @@ public partial class Firmainfo : ComponentBase
             Console.WriteLine($"Details: {error}");
         }
     }
+
+    private static string ToAbsolutePath(string path) => $"/{path.TrimStart('/')}";
 }
