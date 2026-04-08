@@ -54,9 +54,30 @@ public class AuthEndpointsIntegrationTests
     }
 
     [Fact]
-    public async Task Register_ReturnsUnauthorized_WhenNoBearerTokenIsProvided()
+    public async Task Register_CreatesInitialAdmin_WhenNoAdminsExist_AndNoBearerToken()
     {
         await _factory.ResetDatabaseAsync();
+        using HttpClient client = _factory.CreateHttpsClient();
+
+        HttpResponseMessage response = await client.PostAsJsonAsync("/auth/register", new
+        {
+            Name = "new-admin",
+            Password = "Password123!"
+        });
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        using IServiceScope scope = _factory.Services.CreateScope();
+        AppDbContext dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        bool exists = dbContext.Admin.Any(admin => admin.Name == "new-admin");
+        Assert.True(exists);
+    }
+
+    [Fact]
+    public async Task Register_ReturnsUnauthorized_WhenAdminExists_AndNoBearerTokenIsProvided()
+    {
+        await _factory.ResetDatabaseAsync(db =>
+            SeedAdmin(db, "admin", "Password123!"));
         using HttpClient client = _factory.CreateHttpsClient();
 
         HttpResponseMessage response = await client.PostAsJsonAsync("/auth/register", new
