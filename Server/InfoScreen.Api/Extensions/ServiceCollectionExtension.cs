@@ -1,8 +1,8 @@
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using InfoScreen.Api.Database;
-using InfoScreen.Api.Database.Health;
 using InfoScreen.Api.Features.Shared.Interfaces;
+using InfoScreen.Api.Health;
 using InfoScreen.Api.Util;
 
 namespace InfoScreen.Api.Extensions;
@@ -46,7 +46,6 @@ public static class ServiceCollectionExtension
                 "Connection string 'DefaultConnection' is missing."
             );
 
-        services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("Database Health Check");
         services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
     }
 }
