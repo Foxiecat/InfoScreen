@@ -24,7 +24,13 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
 }
 
 .form-floating > .form-control-plaintext::placeholder,
@@ -48,12 +54,12 @@ button {
   color: white;
 }
 
-.firmabutton {
+.companybutton {
   display: none;
   justify-content: center;
 }
 
-.firmabutton .firma_btn {
+.companybutton .company_btn {
   margin-top: 3rem;
   padding: 1.5rem 3rem;
   font-size: 1.4rem;
@@ -79,18 +85,18 @@ textarea {
   resize: none;
 }
 
-.firma-container {
-  max-height: 1300px;
+.company-container {
+  max-height: 1300px; /* hold 150 px under max høyde */
   overflow-y: auto;
   padding-right: 8px;
   padding-bottom: 6rem;
 }
 
-.firma-container::-webkit-scrollbar {
+.company-container::-webkit-scrollbar {
   width: 8px;
 }
 
-.firma-container::-webkit-scrollbar-thumb {
+.company-container::-webkit-scrollbar-thumb {
   background-color: #aaa;
   border-radius: 4px;
 }

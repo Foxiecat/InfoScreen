@@ -1,4 +1,5 @@
-div {
+.screen {
+    display: none;
     text-align: center;
     position: relative;
     z-index: 1;
@@ -6,12 +7,16 @@ div {
     box-sizing: border-box;
 }
 
-div .frontpage_headline {
+.screen.active {
+    display: block;
+}
+
+.screen .frontpage_headline {
     padding-top: 3rem;
     margin-bottom: 5rem;
 }
 
-div .frontpage_headline h1 {
+.screen .frontpage_headline h1 {
     font-size: 3.6rem;
 }
 

@@ -5,10 +5,11 @@
 @if (selectedFirma != null)
 {
     <Topbar NavigateTo="/firmaliste"/>
-    <div class="firmadetaljer">
-        <div class="firmanavn-row">
-            <h2>@selectedFirma.Name</h2>
-            <img class="logo" src="@ToAbsolutePath(selectedFirma.Logo)" alt="Firmalogo"/>
+    <div class="screen active">
+        <div class="companydetails">
+        <div class="companyname-row">
+            <h2 id="companyname">@selectedFirma.Name</h2>
+            <img id="logo" src="@ToAbsolutePath(selectedFirma.Logo)" alt="Firmalogo"/>
         </div>
         <p><strong>E-post:</strong> @selectedFirma.Email</p>
         <p><strong>Telefon (+47):</strong> @selectedFirma.Phone</p>
@@ -30,6 +31,7 @@
                 </Authorized>
             </AuthorizeView>
         }
+        </div>
     </div>
 }
 else

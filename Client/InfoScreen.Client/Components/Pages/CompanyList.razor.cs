@@ -5,14 +5,14 @@ using InfoScreen.Client.Models;
 
 namespace InfoScreen.Client.Components.Pages;
 
-public partial class Firmaliste : ComponentBase
+public partial class CompanyList
 {
     [Inject] public CompanyHttpClient Http { get; set; } = null!;
     [Inject] public CompanyStateContainer CompanyState { get; set; } = null!;
     [Inject] public NavigationManager Navigation { get; set; } = null!;
     [Inject] public IConfiguration Configuration { get; set; } = null!;
 
-    public List<Company> filteredFirmaer = [];
+    public List<Models.Company> filteredFirmaer = [];
     public bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
 
     protected override async Task OnInitializedAsync()
@@ -34,7 +34,7 @@ public partial class Firmaliste : ComponentBase
     }
 
     private void AddFirma() => Navigation.NavigateTo("/addfirma");
-    private void VisFirmainfo(Company company)
+    private void VisFirmainfo(Models.Company company)
     {
         CompanyState.SetValue(company);
         Navigation.NavigateTo($"/{company.Id}");

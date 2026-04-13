@@ -16,16 +16,8 @@ public static class DatabaseInitializationExtension
             .GetRequiredService<ILoggerFactory>()
             .CreateLogger("DatabaseInitialization");
 
-        if (dbContext.Database.IsRelational())
-        {
-            await dbContext.Database.MigrateAsync(cancellationToken);
-        }
-        else
-        {
-            await dbContext.Database.EnsureCreatedAsync(cancellationToken);
-            return;
-        }
-
+        // Existing migrations are SQL Server-based. Use EnsureCreated for PostgreSQL transition.
+        await dbContext.Database.EnsureCreatedAsync(cancellationToken);
         bool hasCompanies = await dbContext.Company.AnyAsync(cancellationToken);
         if (hasCompanies)
         {
@@ -41,6 +33,7 @@ public static class DatabaseInitializationExtension
 
         string sqlScript = await File.ReadAllTextAsync(scriptPath, cancellationToken);
         await dbContext.Database.ExecuteSqlRawAsync(sqlScript, cancellationToken);
-        logger.LogInformation("Database migrated and seed script executed.");
+
+        logger.LogInformation("Database initialized and seed script executed.");
     }
 }

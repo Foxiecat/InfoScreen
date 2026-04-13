@@ -6,7 +6,7 @@ using InfoScreen.Client.Services;
 
 namespace InfoScreen.Client.Components.Pages;
 
-public partial class AddCompany : ComponentBase
+public partial class AddCompany
 {
     [Inject] private CompanyHttpClient Http { get; set; } = null!;
     [Inject] private ImageStorageService ImageStorage { get; set; } = null!;
@@ -27,7 +27,7 @@ public partial class AddCompany : ComponentBase
     private async Task OnValidSubmit()
     {
 
-        Company content = new()
+        Models.Company content = new()
         {
             Name = Request.Name,
             Floor = Request.Floor,

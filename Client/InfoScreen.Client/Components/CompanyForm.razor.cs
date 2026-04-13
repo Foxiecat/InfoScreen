@@ -6,7 +6,7 @@ using InfoScreen.Client.Services;
 
 namespace InfoScreen.Client.Components;
 
-public partial class FirmaForm : ComponentBase
+public partial class CompanyForm : ComponentBase
 {
     [Inject] public ImageStorageService ImageStorage { get; set; } = null!;
     [Parameter, EditorRequired] public CompanyRequest Request { get; set; } = null!;

@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using InfoScreen.Api.Database;
 
 namespace InfoScreen.Api.Database.Health;
 

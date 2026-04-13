@@ -3,12 +3,14 @@
 
 <Topbar NavigateTo="@($"/{Id}")" />
 
+<div class="screen active">
 @if (CompanyState.Value != null)
 {
-    <FirmaForm Request="Request" OnValidSubmit="ShowConfirm" SubmitLabel="Oppdater" />
+    <CompanyForm Request="Request" OnValidSubmit="ShowConfirm" SubmitLabel="Oppdater" />
     <Confirm @ref="_confirm" Caption="Oppdatere Firma?" OnConfirmed="OnValidSubmit" />
 }
 else
 {
     <p>Laster...</p>
 }
+</div>

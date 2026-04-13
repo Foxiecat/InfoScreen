@@ -1,17 +1,30 @@
-.firmadetaljer {
+.screen {
+  display: none;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.screen.active {
+  display: block;
+}
+
+.companydetails {
   padding: 1rem;
   text-align: left;
 }
 
 
-.firmadetaljer .firmanavn-row {
+.companydetails .companyname-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
-::deep .firmadetaljer .firmanavn-row input.h2 {
+::deep .companydetails .companyname-row input.h2 {
   font-size: 1.6rem;
   font-weight: 600;
   margin: 0;
@@ -21,7 +34,7 @@
   padding: 0;
 }
 
-.firmadetaljer .logo-upload-box {
+.companydetails .logo-upload-box {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -34,19 +47,19 @@
   cursor: pointer;
 }
 
-.firmadetaljer .logo-preview {
+.companydetails .logo-preview {
   width: 100%;
   height: auto;
 }
 
-.firmadetaljer .logo-placeholder {
+.companydetails .logo-placeholder {
   font-size: 0.7rem;
   color: #888;
   text-align: center;
   padding: 0.25rem;
 }
 
-.firmadetaljer .logo-overlay {
+.companydetails .logo-overlay {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
@@ -60,7 +73,7 @@
   pointer-events: none;
 }
 
-.firmadetaljer .logo-upload-box:hover .logo-overlay {
+.companydetails .logo-upload-box:hover .logo-overlay {
   opacity: 1;
 }
 
@@ -74,7 +87,7 @@
 }
 
 
-.firmadetaljer label {
+.companydetails label {
   display: inline-block;
   margin-bottom: 0;
   font-weight: 600;
@@ -116,16 +129,16 @@
 }
 
 
-.firmadetaljer .map-section {
+.companydetails .map-section {
   margin-top: 1.5rem;
 }
 
-.firmadetaljer .map-section h4 {
+.companydetails .map-section h4 {
   font-weight: 600;
   margin-bottom: 0.75rem;
 }
 
-.firmadetaljer .kart-upload-box {
+.companydetails .kart-upload-box {
   width: 100%;
   position: relative;
   display: inline-flex;
@@ -138,19 +151,19 @@
   margin-top: 0.5rem;
 }
 
-.firmadetaljer .kart-preview {
+.companydetails .kart-preview {
   width: 100%;
   height: auto;
 }
 
-.firmadetaljer .kart-placeholder {
+.companydetails .kart-placeholder {
   font-size: 0.7rem;
   color: #888;
   text-align: center;
   padding: 0.25rem;
 }
 
-.firmadetaljer .kart-overlay {
+.companydetails .kart-overlay {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
@@ -164,7 +177,7 @@
   pointer-events: none;
 }
 
-.firmadetaljer .kart-upload-box:hover .kart-overlay {
+.companydetails .kart-upload-box:hover .kart-overlay {
   opacity: 1;
 }
 
@@ -178,7 +191,7 @@
 }
 
 
-.firmadetaljer .submit-row {
+.companydetails .submit-row {
   margin-top: 2rem;
   display: flex;
   justify-content: center;

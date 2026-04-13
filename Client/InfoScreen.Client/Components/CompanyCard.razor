@@ -1,5 +1,6 @@
 @rendermode InteractiveServer
 @using InfoScreen.Client.Models
+@using Company = InfoScreen.Client.Models.Company
 
 <div class="firmakort" @onclick="() => OnClick.InvokeAsync(Company)">
     <img src="@ToAbsolutePath(Company.Logo)" class="kort-logo" alt="Logo"/>

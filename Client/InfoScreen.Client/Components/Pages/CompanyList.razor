@@ -4,21 +4,23 @@
 @using Microsoft.AspNetCore.Components.Authorization
 @using InfoScreen.Client.Models
 
-<div>
+<div class="screen active">
     <Topbar NavigateTo="/" ShowSearch="true" OnSearch="SearchFirma" />
 </div>
-<div class="grid">
-    @if (CompanyState.LoadError)
-    {
-        <p>Kunne ikke laste firmaene. Prøv igjen senere.</p>
-    }
-    else
-    {
-        @foreach (Company firma in filteredFirmaer)
+<div class="company-container">
+    <div class="grid">
+        @if (CompanyState.LoadError)
         {
-            <FirmaKort Company="@firma" OnClick="VisFirmainfo" />
+            <p>Kunne ikke laste firmaene. Prøv igjen senere.</p>
         }
-    }
+        else
+        {
+            @foreach (Models.Company firma in filteredFirmaer)
+            {
+                <CompanyCard Company="@firma" OnClick="VisFirmainfo" />
+            }
+        }
+    </div>
 </div>
 
 @if (!IsKioskMode)

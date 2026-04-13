@@ -50,7 +50,7 @@ public partial class EditCompany
     private async Task OnValidSubmit()
     {
 
-        Company content = new()
+        Models.Company content = new()
         {
             Name = Request.Name,
             Floor = Request.Floor,

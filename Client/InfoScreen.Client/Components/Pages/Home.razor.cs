@@ -3,7 +3,7 @@ using InfoScreen.Client.Authentication;
 
 namespace InfoScreen.Client.Components.Pages;
 
-public partial class Hjem : ComponentBase
+public partial class Home : ComponentBase
 {
     [Inject]
     public CustomAuthenticationStateProvider AuthProvider { get; set; }

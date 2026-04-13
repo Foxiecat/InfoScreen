@@ -2,9 +2,9 @@
     <DataAnnotationsValidator />
     <ValidationSummary />
 
-    <div class="firmadetaljer">
-
-        <div class="firmanavn-row">
+    <div class="screen active">
+        <div class="companydetails">
+        <div class="companyname-row">
             <InputText class="h2"
                        @bind-Value="Request.Name"
                        placeholder="Firma Navn"/>
@@ -78,5 +78,6 @@
             <button type="submit">@SubmitLabel</button>
         </div>
 
+        </div>
     </div>
 </EditForm>

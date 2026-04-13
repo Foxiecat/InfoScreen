@@ -12,6 +12,7 @@ using InfoScreen.Client.Models;
 using InfoScreen.Client.Tests.TestDoubles;
 using System.Net;
 using System.Net.Http.Json;
+using Company = InfoScreen.Client.Models.Company;
 
 namespace InfoScreen.Client.Tests.Components.Pages;
 
@@ -26,7 +27,7 @@ public class FirmalisteTests : TestContext
         var cut = RenderPage();
 
         cut.WaitForAssertion(() =>
-            Assert.Equal(companies.Count, cut.FindComponents<Stub<FirmaKort>>().Count));
+            Assert.Equal(companies.Count, cut.FindComponents<Stub<CompanyCard>>().Count));
         Assert.Equal(companies.Count, state.Values.Count);
     }
 
@@ -38,15 +39,15 @@ public class FirmalisteTests : TestContext
 
         var cut = RenderPage();
         cut.WaitForAssertion(() =>
-            Assert.Equal(companies.Count, cut.FindComponents<Stub<FirmaKort>>().Count));
+            Assert.Equal(companies.Count, cut.FindComponents<Stub<CompanyCard>>().Count));
 
         var topbarStub = cut.FindComponent<Stub<Topbar>>();
         var onSearch = topbarStub.Instance.Parameters.Get(x => x.OnSearch);
 
         await cut.InvokeAsync(() => onSearch.InvokeAsync("beta"));
 
-        cut.WaitForAssertion(() => Assert.Single(cut.FindComponents<Stub<FirmaKort>>()));
-        var visibleCompany = cut.FindComponent<Stub<FirmaKort>>().Instance.Parameters.Get(x => x.Company);
+        cut.WaitForAssertion(() => Assert.Single(cut.FindComponents<Stub<CompanyCard>>()));
+        var visibleCompany = cut.FindComponent<Stub<CompanyCard>>().Instance.Parameters.Get(x => x.Company);
         Assert.Equal("Beta Consulting", visibleCompany.Name);
     }
 
@@ -58,9 +59,9 @@ public class FirmalisteTests : TestContext
         var expected = companies[0];
 
         var cut = RenderPage();
-        cut.WaitForAssertion(() => Assert.Equal(2, cut.FindComponents<Stub<FirmaKort>>().Count));
+        cut.WaitForAssertion(() => Assert.Equal(2, cut.FindComponents<Stub<CompanyCard>>().Count));
 
-        var cardStub = cut.FindComponents<Stub<FirmaKort>>()[0];
+        var cardStub = cut.FindComponents<Stub<CompanyCard>>()[0];
         var onClick = cardStub.Instance.Parameters.Get(x => x.OnClick);
 
         await cut.InvokeAsync(() => onClick.InvokeAsync(expected));
@@ -70,12 +71,12 @@ public class FirmalisteTests : TestContext
         Assert.Equal(expected.Id, state.Value?.Id);
     }
 
-    private IRenderedComponent<Firmaliste> RenderPage()
+    private IRenderedComponent<CompanyList> RenderPage()
     {
         this.AddTestAuthorization();
         ComponentFactories.AddStub<Topbar>();
-        ComponentFactories.AddStub<FirmaKort>();
-        return RenderComponent<Firmaliste>();
+        ComponentFactories.AddStub<CompanyCard>();
+        return RenderComponent<CompanyList>();
     }
 
     private CompanyStateContainer SetupServices(List<Company> companies)

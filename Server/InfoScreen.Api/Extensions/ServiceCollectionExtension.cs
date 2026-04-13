@@ -1,6 +1,5 @@
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using InfoScreen.Api.Database;
 using InfoScreen.Api.Database.Health;
 using InfoScreen.Api.Features.Shared.Interfaces;
@@ -42,10 +41,12 @@ public static class ServiceCollectionExtension
         IConfiguration configuration
     )
     {
-        services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("Database Health Check");
+        string connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException(
+                "Connection string 'DefaultConnection' is missing."
+            );
 
-        services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"))
-        );
+        services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("Database Health Check");
+        services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
     }
 }

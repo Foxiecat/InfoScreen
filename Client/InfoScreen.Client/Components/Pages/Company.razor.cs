@@ -5,7 +5,7 @@ using InfoScreen.Client.Models;
 
 namespace InfoScreen.Client.Components.Pages;
 
-public partial class Firmainfo : ComponentBase
+public partial class Company
 {
     [Inject]
     CompanyHttpClient Http { get; set; } = null!;
@@ -22,7 +22,7 @@ public partial class Firmainfo : ComponentBase
     [Parameter]
     public Guid Id { get; set; }
     private Confirm? _confirm;
-    private Company? selectedFirma;
+    private Models.Company? selectedFirma;
     private bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
 
     protected override async Task OnInitializedAsync()
