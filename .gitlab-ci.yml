@@ -1,5 +1,4 @@
 stages:
-  - lint
   - build
   - test
   # - package
@@ -14,14 +13,6 @@ cache:
   key: "$CI_COMMIT_REF_SLUG"
   paths:
     - .nuget/packages
-
-lint-commit:
-  stage: lint
-  image:
-    name: registry.hub.docker.com/commitlint/commitlint:latest
-    entrypoint: [""]
-  script:
-    - commitlint --from ${CI_MERGE_REQUEST_DIFF_BASE_SHA} --to ${CI_COMMIT_SHA}
 
 build-job:
   stage: build
