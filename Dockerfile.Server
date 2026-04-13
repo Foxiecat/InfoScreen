@@ -21,4 +21,8 @@ RUN dotnet publish "./InfoScreen.Api.csproj" -c $BUILD_CONFIGURATION -o /app/pub
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+USER root
+RUN mkdir -p /app/logs \
+    && chown -R $APP_UID /app/logs
+USER $APP_UID
 ENTRYPOINT ["dotnet", "InfoScreen.Api.dll"]

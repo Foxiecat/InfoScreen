@@ -1,4 +1,5 @@
-﻿FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+﻿
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
@@ -20,4 +21,8 @@ RUN dotnet publish "./InfoScreen.Client.csproj" -c $BUILD_CONFIGURATION -o /app/
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+USER root
+RUN mkdir -p /app/wwwroot/images/logos /app/wwwroot/images/maps \
+    && chown -R $APP_UID /app/wwwroot/images
+USER $APP_UID
 ENTRYPOINT ["dotnet", "InfoScreen.Client.dll"]

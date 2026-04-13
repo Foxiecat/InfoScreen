@@ -1,7 +1,7 @@
 services:
-  postgres:
+  database:
     image: postgres:17-alpine
-    container_name: postgres-container
+    container_name: infoscreen-database
     ports:
       - "5432:5432"
     environment:
@@ -18,6 +18,38 @@ services:
       timeout: 5s
       retries: 20
       start_period: 30s
+    restart: unless-stopped
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.Server
+    container_name: infoscreen-server
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "5051:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Host=database;Port=5432;Database=InfoScreenDb;Username=postgres;Password=postgres"
+    restart: unless-stopped
+
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile.Client
+    container_name: infoscreen-client
+    ports:
+      - "5120:8080"
+    depends_on:
+      - server
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: http://+:8080
+      ApiSettings__BaseUrl: http://infoscreen-server:8080
+      UiSettings__KioskMode: ${KIOSK_MODE:-false}
     restart: unless-stopped
 
 volumes:
