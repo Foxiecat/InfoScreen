@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Client/">
+    <Project Path="Client/InfoScreen.Client/InfoScreen.Client.csproj" />
+    <Project Path="Client/InfoScreen.Client.Tests/InfoScreen.Client.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Server/">
+    <Project Path="Server/InfoScreen.Api/InfoScreen.Api.csproj" />
+    <Project Path="Server/InfoScreen.Api.Tests/InfoScreen.Api.Tests.csproj" />
+  </Folder>
+</Solution>

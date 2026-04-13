@@ -7,18 +7,18 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["./Server/RG15.Api/RG15.Api.csproj", "Server/RG15.Api/"]
-RUN dotnet restore "./Server/RG15.Api/RG15.Api.csproj"
+COPY ["./Server/InfoScreen.Api/InfoScreen.Api.csproj", "Server/InfoScreen.Api/"]
+RUN dotnet restore "./Server/InfoScreen.Api/InfoScreen.Api.csproj"
 COPY . .
-WORKDIR "/src/Server/RG15.Api"
+WORKDIR "/src/Server/InfoScreen.Api"
 RUN mkdir -p ./bin/Debug
-RUN dotnet build "./RG15.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "./InfoScreen.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./RG15.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./InfoScreen.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "RG15.Api.dll"]
+ENTRYPOINT ["dotnet", "InfoScreen.Api.dll"]

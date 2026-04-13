@@ -1,0 +1,33 @@
+@page "/firmaliste"
+@rendermode InteractiveServer
+
+@using Microsoft.AspNetCore.Components.Authorization
+@using InfoScreen.Client.Models
+
+<div>
+    <Topbar NavigateTo="/" ShowSearch="true" OnSearch="SearchFirma" />
+</div>
+<div class="grid">
+    @if (CompanyState.LoadError)
+    {
+        <p>Kunne ikke laste firmaene. Prøv igjen senere.</p>
+    }
+    else
+    {
+        @foreach (Company firma in filteredFirmaer)
+        {
+            <FirmaKort Company="@firma" OnClick="VisFirmainfo" />
+        }
+    }
+</div>
+
+@if (!IsKioskMode)
+{
+    <AuthorizeView>
+        <Authorized>
+            <div class="button-row">
+                <button @onclick="AddFirma"><span>Nytt Firma</span></button>
+            </div>
+        </Authorized>
+    </AuthorizeView>
+}

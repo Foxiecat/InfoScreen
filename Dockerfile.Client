@@ -7,17 +7,17 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["./Client/RG15.Client/RG15.Client.csproj", "Client/RG15.Client/"]
-RUN dotnet restore "./Client/RG15.Client/RG15.Client.csproj"
+COPY ["./Client/InfoScreen.Client/InfoScreen.Client.csproj", "Client/InfoScreen.Client/"]
+RUN dotnet restore "./Client/InfoScreen.Client/InfoScreen.Client.csproj"
 COPY . .
-WORKDIR "/src/Client/RG15.Client"
-RUN dotnet build "./RG15.Client.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/Client/InfoScreen.Client"
+RUN dotnet build "./InfoScreen.Client.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./RG15.Client.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./InfoScreen.Client.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "RG15.Client.dll"]
+ENTRYPOINT ["dotnet", "InfoScreen.Client.dll"]

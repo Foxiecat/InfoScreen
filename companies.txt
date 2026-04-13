@@ -18,7 +18,7 @@
     },
     {
         navn: "Biodata",
-        logo: "gfx/logo/RG15.png",
+        logo: "gfx/logo/InfoScreen.png",
         etasje: "2 etg",
         info: "Gå rett til høyre. Ta trappen opp i 2 etg. Til venstre i 2 etg.",
         kontakt: "dag-viggo.benjaminsen@storaenso.com",
@@ -27,7 +27,7 @@
     },
     {
         navn: "Calu Invest",
-        logo: "gfx/logo/RG15.png",
+        logo: "gfx/logo/InfoScreen.png",
         etasje: "1,5 etg",
         info: "Gå rett frem. Ta trapp opp ved heisen.",
         kontakt: "cato@calu.no",
@@ -54,7 +54,7 @@
     },
     {
         navn: "Det Norske Meieri",
-        logo: "gfx/logo/RG15.png",
+        logo: "gfx/logo/InfoScreen.png",
         etasje: "3 etg",
         info: "Heis opp i 3 etg. Gå rett frem og til venstre.",
         kontakt: "christopher@macai.no",
@@ -99,7 +99,7 @@
     },
     //{
     //    navn: "Foin",
-    //    logo: "gfx/logo/RG15.png",
+    //    logo: "gfx/logo/InfoScreen.png",
     //    etasje: "2 etg",
     //    info: "Gå rett til høyre. Ta trappen opp i 2 etg. Til venstre i 2 etg.",
     //    kontakt: "beate@foin.no",
@@ -126,7 +126,7 @@
     },
     //{
     //    navn: "Kenson",
-    //    logo: "gfx/logo/RG15.png",
+    //    logo: "gfx/logo/InfoScreen.png",
     //    etasje: "3 etg",
     //    info: "Heis opp i 3 etg. Gå rett frem og til venstre.",
     //    kontakt: "",
@@ -171,7 +171,7 @@
     },
     {
         navn: "Park Spa",
-        logo: "gfx/logo/RG15.png",
+        logo: "gfx/logo/InfoScreen.png",
         etasje: "Kjeller",
         info: "Ta til høyre. Trapp ned i kjelleren.",
         kontakt: "irene@park-spa.no",

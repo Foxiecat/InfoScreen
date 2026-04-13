@@ -30,13 +30,13 @@ test-server:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet test Server/RG15.Api.Tests/RG15.Api.Tests.csproj --no-build -c $BUILD_CONFIGURATION
+    - dotnet test Server/InfoScreen.Api.Tests/InfoScreen.Api.Tests.csproj --no-build -c $BUILD_CONFIGURATION
 
 test-client:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet test Client/RG15.Client.Tests/RG15.Client.Tests.csproj --no-build -c $BUILD_CONFIGURATION
+    - dotnet test Client/InfoScreen.Client.Tests/InfoScreen.Client.Tests.csproj --no-build -c $BUILD_CONFIGURATION
 
 # Optional: Build Docker Images if you want to deploy containers
 # build-docker-server:

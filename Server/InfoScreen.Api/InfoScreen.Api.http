@@ -1,0 +1,6 @@
+@InfoScreen.Api_HostAddress = http://localhost:5051
+
+GET {{InfoScreen.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

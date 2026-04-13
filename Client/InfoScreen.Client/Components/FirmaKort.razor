@@ -1,0 +1,17 @@
+@rendermode InteractiveServer
+@using InfoScreen.Client.Models
+
+<div class="firmakort" @onclick="() => OnClick.InvokeAsync(Company)">
+    <img src="@ToAbsolutePath(Company.Logo)" class="kort-logo" alt="Logo"/>
+    <div>
+        <strong>@Company.Name</strong><br />
+        Etasje: @Company.Floor
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Company Company { get; set; } = null!;
+    [Parameter] public EventCallback<Company> OnClick { get; set; }
+
+    private static string ToAbsolutePath(string path) => $"/{path.TrimStart('/')}";
+}
