@@ -50,6 +50,9 @@ services:
       ASPNETCORE_URLS: http://+:8080
       ApiSettings__BaseUrl: http://infoscreen-server:8080
       UiSettings__KioskMode: ${KIOSK_MODE:-false}
+      UiSettings__BrandName: ${BRAND_NAME:-Northbound Directory}
+      UiSettings__BrandTagline: ${BRAND_TAGLINE:-Wayfinding made simple}
+      UiSettings__AnonymizeData: true
     restart: unless-stopped
 
 volumes:
