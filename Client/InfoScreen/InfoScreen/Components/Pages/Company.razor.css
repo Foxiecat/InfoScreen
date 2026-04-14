@@ -1,16 +1,5 @@
-.screen {
-    display: none;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-    padding: 1rem;
-    box-sizing: border-box;
-}
-.screen.active {
-    display: block;
-}
 .companydetails {
-    padding: 1rem;
+    padding: var(--space-4);
     text-align: left;
 }
 .companydetails .companyname-row {
@@ -21,13 +10,17 @@
 }
 .companydetails #companyname {
     margin: 0;
-    font-size: 1.6rem;
+    font-size: clamp(1.4rem, 4vw, 2rem);
     font-weight: 600;
 }
 .companydetails #logo {
-    width: 120px;
+    width: 118px;
     height: auto;
     flex: 0 0 auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    padding: 0.3rem;
 }
 .companydetails .map-section {
     margin-top: 1.5rem;
@@ -38,7 +31,8 @@
 .companydetails .map-section img {
     margin-top: 1rem;
     width: 100%;
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
 }
 .logo {
     width: 100px;
@@ -46,9 +40,9 @@
     margin-bottom: 1rem;
 }
 
-.button-row {
-    margin-top: 2rem;
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
+@media (max-width: 560px) {
+    .companydetails .companyname-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }

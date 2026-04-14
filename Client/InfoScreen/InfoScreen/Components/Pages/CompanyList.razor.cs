@@ -1,5 +1,6 @@
 using InfoScreen.Containers;
 using InfoScreen.HttpClients;
+using InfoScreen.Ui;
 using Microsoft.AspNetCore.Components;
 
 namespace InfoScreen.Components.Pages;
@@ -13,6 +14,7 @@ public partial class CompanyList
 
     public List<Models.Company> filteredFirmaer = [];
     public bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
+    public bool IsAnonymized => Configuration.GetValue<bool>("UiSettings:AnonymizeData");
 
     protected override async Task OnInitializedAsync()
     {
@@ -44,7 +46,7 @@ public partial class CompanyList
     {
         filteredFirmaer = [..
             CompanyState.Values
-                .Where(f => f.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
+                .Where(f => CompanyPresentation.GetSearchText(f, IsAnonymized).Contains(query, StringComparison.OrdinalIgnoreCase))
         ];
     }
 }

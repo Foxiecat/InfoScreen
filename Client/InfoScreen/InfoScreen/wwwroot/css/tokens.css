@@ -1,0 +1,113 @@
+:root {
+  --font-display: "Avenir Next", "Futura", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.85rem;
+  --radius-lg: 1.2rem;
+  --radius-xl: 1.6rem;
+
+  --color-bg: #e9f1f4;
+  --color-bg-secondary: #d8e6ed;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f8fa;
+  --color-text: #12202b;
+  --color-text-muted: #4f6374;
+  --color-border: #cad9e1;
+  --color-accent: #0f6e82;
+  --color-accent-strong: #08505f;
+  --color-accent-soft: #d7edf3;
+  --color-danger-soft: #f7ddde;
+  --color-success-soft: #d8ecde;
+
+  --shadow-soft: 0 10px 24px rgba(14, 40, 56, 0.1);
+  --shadow-card: 0 8px 20px rgba(14, 40, 56, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.85) 0, transparent 46%),
+    radial-gradient(circle at 80% 8%, rgba(15, 110, 130, 0.2) 0, transparent 42%),
+    linear-gradient(135deg, var(--color-bg), var(--color-bg-secondary));
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0 0 var(--space-4);
+}
+
+.screen {
+  display: none;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: var(--space-4);
+}
+
+.screen.active {
+  display: block;
+}
+
+.button-row {
+  margin-top: var(--space-6);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.page-note {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+  font-size: 0.95rem;
+}
+
+.page-title {
+  margin-bottom: var(--space-2);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.page-subtitle {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-muted);
+}

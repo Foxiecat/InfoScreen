@@ -1,9 +1,15 @@
 @page "/"
 
-<div class="screen active">
+<div class="screen active home-screen">
     <div class="frontpage_headline">
-        <h1>Velkommen til InfoScreen</h1>
+        <p class="home-label">Directory</p>
+        <h1>@BrandName</h1>
+        <p class="home-subtitle">@BrandTagline</p>
+        @if (IsAnonymized)
+        {
+            <p class="page-note">Anonym visning er aktivert for offentlig visning.</p>
+        }
     </div>
     <SliderComponent Images="@sliderImages" OnClick="RedirectToFirmaliste" />
-    <button @onclick="RedirectToFirmaliste" class="frontpage_btn">Her for å besøke noen?</button>
+    <button @onclick="RedirectToFirmaliste" class="frontpage_btn">Utforsk firmalisten</button>
 </div>

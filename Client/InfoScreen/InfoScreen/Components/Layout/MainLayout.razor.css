@@ -1,14 +1,23 @@
 .phone {
     width: min(710px, 100vw);
     height: min(1450px, 100dvh);
-    border: 1px solid #ccc;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
     touch-action: pan-y;
-    background-color: white;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.86)),
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 18px,
+            rgba(15, 110, 130, 0.03) 18px,
+            rgba(15, 110, 130, 0.03) 36px
+        );
+    box-shadow: var(--shadow-card);
     position: relative;
 }
 
@@ -16,9 +25,14 @@ main {
     min-height: 100%;
 }
 
+.content {
+    min-height: 100%;
+}
+
 @media (max-width: 710px) {
     .phone {
         border: none;
+        border-radius: 0;
         box-shadow: none;
     }
 }

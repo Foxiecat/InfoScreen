@@ -23,6 +23,7 @@ public partial class Company
     private Confirm? _confirm;
     private Models.Company? selectedFirma;
     private bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
+    private bool IsAnonymized => Configuration.GetValue<bool>("UiSettings:AnonymizeData");
 
     protected override async Task OnInitializedAsync()
     {
@@ -80,6 +81,4 @@ public partial class Company
             Console.WriteLine($"Details: {error}");
         }
     }
-
-    private static string ToAbsolutePath(string path) => $"/{path.TrimStart('/')}";
 }

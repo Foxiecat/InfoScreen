@@ -1,26 +1,16 @@
-.screen {
-    display: none;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-    padding: 1rem;
-    box-sizing: border-box;
-}
-
-.screen.active {
-    display: block;
-}
-
 .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    padding: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    padding: var(--space-4);
 }
 
-.button-row {
-    margin-top: 2rem;
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
+.page-note {
+    margin: var(--space-3) 0 0;
+}
+
+@media (max-width: 680px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }

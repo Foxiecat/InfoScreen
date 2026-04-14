@@ -1,5 +1,6 @@
 @page "/{id:guid}"
 @using Microsoft.AspNetCore.Components.Authorization
+@using InfoScreen.Ui
 @rendermode InteractiveServer
 
 @if (selectedFirma != null)
@@ -7,16 +8,20 @@
     <Topbar NavigateTo="/firmaliste"/>
     <div class="screen active">
         <div class="companydetails">
+        @if (IsAnonymized)
+        {
+            <p class="page-note">Anonym visning er aktiv for denne siden.</p>
+        }
         <div class="companyname-row">
-            <h2 id="companyname">@selectedFirma.Name</h2>
-            <img id="logo" src="@ToAbsolutePath(selectedFirma.Logo)" alt="Firmalogo"/>
+            <h2 id="companyname">@CompanyPresentation.GetName(selectedFirma, IsAnonymized)</h2>
+            <img id="logo" src="@CompanyPresentation.GetLogoPath(selectedFirma, IsAnonymized)" alt="Firmalogo" />
         </div>
-        <p><strong>E-post:</strong> @selectedFirma.Email</p>
-        <p><strong>Telefon (+47):</strong> @selectedFirma.Phone</p>
+        <p><strong>E-post:</strong> @CompanyPresentation.GetEmail(selectedFirma, IsAnonymized)</p>
+        <p><strong>Telefon (+47):</strong> @CompanyPresentation.GetPhone(selectedFirma, IsAnonymized)</p>
         <div class="map-section">
             <h4>Finn veien:</h4>
-            <p><strong>Etasje:</strong> @selectedFirma.Floor. @selectedFirma.Info</p>
-            <img src="@ToAbsolutePath(selectedFirma.Map)" alt="Kart over kontorplassering"/>
+            <p><strong>Etasje:</strong> @CompanyPresentation.GetFloor(selectedFirma, IsAnonymized). @CompanyPresentation.GetInfo(selectedFirma, IsAnonymized)</p>
+            <img src="@CompanyPresentation.GetMapPath(selectedFirma, IsAnonymized)" alt="Kart over kontorplassering" />
         </div>
 
         @if (!IsKioskMode)

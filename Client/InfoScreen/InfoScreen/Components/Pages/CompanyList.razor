@@ -5,6 +5,10 @@
 
 <div class="screen active">
     <Topbar NavigateTo="/" ShowSearch="true" OnSearch="SearchFirma" />
+    @if (IsAnonymized)
+    {
+        <p class="page-note">Anonym visning er aktiv. Kontaktdata og media er maskert.</p>
+    }
 </div>
 <div class="company-container">
     <div class="grid">
@@ -16,7 +20,7 @@
         {
             @foreach (Models.Company firma in filteredFirmaer)
             {
-                <CompanyCard Company="@firma" OnClick="VisFirmainfo" />
+                <CompanyCard Company="@firma" Anonymize="IsAnonymized" OnClick="VisFirmainfo" />
             }
         }
     </div>

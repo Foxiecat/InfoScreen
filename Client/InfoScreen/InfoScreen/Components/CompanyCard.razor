@@ -1,17 +1,17 @@
 @rendermode InteractiveServer
 @using Company = InfoScreen.Models.Company
+@using InfoScreen.Ui
 
 <div class="firmakort" @onclick="() => OnClick.InvokeAsync(Company)">
-    <img src="@ToAbsolutePath(Company.Logo)" class="kort-logo" alt="Logo"/>
+    <img src="@CompanyPresentation.GetLogoPath(Company, Anonymize)" class="kort-logo" alt="Logo" />
     <div>
-        <strong>@Company.Name</strong><br />
-        Etasje: @Company.Floor
+        <strong>@CompanyPresentation.GetName(Company, Anonymize)</strong><br />
+        Etasje: @CompanyPresentation.GetFloor(Company, Anonymize)
     </div>
 </div>
 
 @code {
     [Parameter, EditorRequired] public Company Company { get; set; } = null!;
     [Parameter] public EventCallback<Company> OnClick { get; set; }
-
-    private static string ToAbsolutePath(string path) => $"/{path.TrimStart('/')}";
+    [Parameter] public bool Anonymize { get; set; }
 }

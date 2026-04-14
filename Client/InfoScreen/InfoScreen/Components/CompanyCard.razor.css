@@ -1,19 +1,23 @@
 .firmakort {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    padding: 1.3rem;
-    font-size: 1.2rem;
-    border: 1px solid #ddd;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    font-size: 1.05rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     margin-bottom: 0.5rem;
-    background: #fff;
+    background: linear-gradient(160deg, #ffffff, var(--color-surface-muted));
     cursor: pointer;
-    transition: background 0.2s;
+    transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
     text-align: left;
+    box-shadow: 0 3px 10px rgba(14, 40, 56, 0.06);
 }
 
 .firmakort:hover {
-    background: #f0f0f0;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-soft);
+    border-color: #a9c6d2;
 }
 
 .firmakort div {
@@ -21,8 +25,16 @@
     text-align: left;
 }
 
+.firmakort strong {
+    font-family: var(--font-display);
+}
+
 .kort-logo {
-    width: 50px;
-    height: 50px;
+    width: 62px;
+    height: 62px;
     object-fit: contain;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    padding: 0.2rem;
 }
