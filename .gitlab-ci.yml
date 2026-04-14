@@ -7,7 +7,7 @@ variables:
   # Define Configuration (Release is standard for CI/CD)
   BUILD_CONFIGURATION: Release
   # Speed up NuGet by caching the packages
-  NUGET_PACKAGES_LOOKUP: .nuget/packages
+  NUGET_PACKAGES: .nuget/packages
 
 cache:
   key: "$CI_COMMIT_REF_SLUG"
@@ -36,7 +36,7 @@ test-client:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet test Client/InfoScreen.Client.Tests/InfoScreen.Client.Tests.csproj --no-build -c $BUILD_CONFIGURATION
+    - dotnet test Client/InfoScreen.Tests/InfoScreen.Tests.csproj --no-build -c $BUILD_CONFIGURATION
 
 # Optional: Build Docker Images if you want to deploy containers
 # build-docker-server:
