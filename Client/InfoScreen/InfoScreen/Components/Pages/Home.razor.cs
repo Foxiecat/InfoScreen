@@ -1,0 +1,25 @@
+using InfoScreen.Authentication;
+using Microsoft.AspNetCore.Components;
+
+namespace InfoScreen.Components.Pages;
+
+public partial class Home : ComponentBase
+{
+    [Inject]
+    public CustomAuthenticationStateProvider AuthProvider { get; set; }
+
+    [Inject]
+    public NavigationManager Navigation { get; set; }
+
+    private List<string> sliderImages = ["gfx/sliderimg3.png", "gfx/sliderimg2.png"];
+
+    private async Task Logout()
+    {
+        await AuthProvider.Logout();
+    }
+
+    public void RedirectToFirmaliste()
+    {
+        Navigation.NavigateTo("/firmaliste");
+    }
+}

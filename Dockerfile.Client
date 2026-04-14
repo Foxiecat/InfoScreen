@@ -1,5 +1,4 @@
-﻿
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+﻿FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
 USER $APP_UID
 WORKDIR /app
 EXPOSE 8080
@@ -8,15 +7,16 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["./Client/InfoScreen.Client/InfoScreen.Client.csproj", "Client/InfoScreen.Client/"]
-RUN dotnet restore "./Client/InfoScreen.Client/InfoScreen.Client.csproj"
+COPY ["./Client/InfoScreen/InfoScreen/InfoScreen.csproj", "Client/InfoScreen/InfoScreen/"]
+COPY ["./Client/InfoScreen/InfoScreen.Client/InfoScreen.Client.csproj", "Client/InfoScreen/InfoScreen.Client/"]
+RUN dotnet restore "./Client/InfoScreen/InfoScreen/InfoScreen.csproj"
 COPY . .
-WORKDIR "/src/Client/InfoScreen.Client"
-RUN dotnet build "./InfoScreen.Client.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/Client/InfoScreen/InfoScreen"
+RUN dotnet build "./InfoScreen.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./InfoScreen.Client.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./InfoScreen.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
@@ -25,4 +25,4 @@ USER root
 RUN mkdir -p /app/wwwroot/images/logos /app/wwwroot/images/maps \
     && chown -R $APP_UID /app/wwwroot/images
 USER $APP_UID
-ENTRYPOINT ["dotnet", "InfoScreen.Client.dll"]
+ENTRYPOINT ["dotnet", "InfoScreen.dll"]

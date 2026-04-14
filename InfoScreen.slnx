@@ -1,7 +1,8 @@
 <Solution>
   <Folder Name="/Client/">
-    <Project Path="Client/InfoScreen.Client/InfoScreen.Client.csproj" />
-    <Project Path="Client/InfoScreen.Client.Tests/InfoScreen.Client.Tests.csproj" />
+    <Project Path="Client/InfoScreen/InfoScreen.Client/InfoScreen.Client.csproj" />
+    <Project Path="Client/InfoScreen/InfoScreen/InfoScreen.csproj" />
+    <Project Path="Client/InfoScreen.Tests/InfoScreen.Tests.csproj" />
   </Folder>
   <Folder Name="/Server/">
     <Project Path="Server/InfoScreen.Api/InfoScreen.Api.csproj" />

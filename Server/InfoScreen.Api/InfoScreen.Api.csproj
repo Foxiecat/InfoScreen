@@ -28,7 +28,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Database\Health\" />
     <Folder Include="logs\" />
     <Folder Include="Migrations\" />
   </ItemGroup>
@@ -36,10 +35,6 @@
   <ItemGroup>
     <Content Include="..\..\.dockerignore">
       <Link>.dockerignore</Link>
-    </Content>
-    <Content Include="..\..\Database\insert_companies.sql">
-      <Link>Database\insert_companies.sql</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
 
