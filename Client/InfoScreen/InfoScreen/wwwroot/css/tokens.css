@@ -1,5 +1,6 @@
 :root {
-  --font-display: "Avenir Next", "Futura", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-display:
+    "Avenir Next", "Futura", "Trebuchet MS", "Segoe UI", sans-serif;
   --font-body: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
 
   --space-1: 0.25rem;
@@ -51,8 +52,16 @@ body {
   align-items: center;
   color: var(--color-text);
   background:
-    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.85) 0, transparent 46%),
-    radial-gradient(circle at 80% 8%, rgba(15, 110, 130, 0.2) 0, transparent 42%),
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.85) 0,
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 80% 8%,
+      rgba(15, 110, 130, 0.2) 0,
+      transparent 42%
+    ),
     linear-gradient(135deg, var(--color-bg), var(--color-bg-secondary));
   font-family: var(--font-body);
 }
