@@ -7,7 +7,7 @@ variables:
   # Define Configuration (Release is standard for CI/CD)
   BUILD_CONFIGURATION: Release
   # Speed up NuGet by caching the packages
-  NUGET_PACKAGES: .nuget/packages
+  NUGET_PACKAGES_LOOKUP: .nuget/packages
 
 cache:
   key: "$CI_COMMIT_REF_SLUG"
@@ -18,7 +18,7 @@ build-job:
   stage: build
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - dotnet restore
+    - dotnet restore InfoScreen.slnx
     - dotnet build --no-restore -c $BUILD_CONFIGURATION
   artifacts:
     paths:
