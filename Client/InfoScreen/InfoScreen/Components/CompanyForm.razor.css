@@ -29,7 +29,7 @@
   width: 120px;
   height: auto;
   border: 2px dashed var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-small);
   overflow: hidden;
   cursor: pointer;
   background: #ffffff;
@@ -133,7 +133,7 @@
   align-items: center;
   justify-content: center;
   border: 2px dashed var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-small);
   overflow: hidden;
   cursor: pointer;
   margin-top: 0.5rem;

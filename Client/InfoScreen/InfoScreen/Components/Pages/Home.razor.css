@@ -1,34 +1,60 @@
-.home-screen .frontpage_headline {
-    padding-top: var(--space-6);
-    margin-bottom: var(--space-6);
+@media (min-width: 1034px) {
+  .hpme-screen {
+    display: grid;
+    grid-template-columns: minmax(320px, 0.9fr) minmax(520px, 1.1fr);
+    grid-template-areas:
+      "headline slider"
+      "cta slider";
+    gap: var(--space-6);
+    align-items: center;
+    text-align: left;
+    padding: var(--space-6);
+  }
+
+  .home-screen .frontpage_headline {
+    grid-area: headline;
+    margin-bottom: 0;
+    padding-top: 0;
+  }
+
+  .home-screen ::deep .slider {
+    grid-area: slider;
+    margin-top: 0;
+    height: clamp(360px, 68vh, 760px);
+  }
+
+  .home-screen .frontpage_btn {
+    grid-area: cta;
+    justify-self: start;
+  }
 }
 
 .home-screen .home-label {
-    margin-bottom: var(--space-2);
-    color: var(--color-accent);
-    font: 700 0.88rem/1 var(--font-display);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+  margin-bottom: var(--space-2);
+  color: var(--color-accent);
+  font: 700 0.88rem/1 var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .home-screen .frontpage_headline h1 {
-    margin-bottom: var(--space-3);
-    font-size: clamp(2.2rem, 6.5vw, 4rem);
+  margin-bottom: var(--space-3);
+  font-size: clamp(2.2rem, 6.5vw, 4rem);
 }
 
 .home-screen .home-subtitle {
-    margin-bottom: var(--space-5);
-    font-size: clamp(1rem, 2.7vw, 1.35rem);
-    color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+  font-size: clamp(1rem, 2.7vw, 1.35rem);
+  color: var(--color-text-muted);
 }
 
 .home-screen .page-note {
-    display: inline-block;
+  display: inline-block;
 }
 
 .frontpage_btn {
-    margin-top: var(--space-6);
-    width: min(100%, 28rem);
-    min-height: 3.5rem;
-    font-size: clamp(1rem, 3vw, 1.45rem);
+  margin-top: var(--space-6);
+  width: min(100%, 28rem);
+  min-height: 3.5rem;
+  font-size: clamp(1rem, 3vw, 1.45rem);
 }

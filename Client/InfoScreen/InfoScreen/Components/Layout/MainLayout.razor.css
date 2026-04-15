@@ -1,38 +1,67 @@
-.phone {
-    width: min(710px, 100vw);
-    height: min(1450px, 100dvh);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
-    touch-action: pan-y;
-    background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.86)),
-        repeating-linear-gradient(
-            -45deg,
-            transparent,
-            transparent 18px,
-            rgba(15, 110, 130, 0.03) 18px,
-            rgba(15, 110, 130, 0.03) 36px
-        );
-    box-shadow: var(--shadow-card);
-    position: relative;
+.app-shell {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xlarge);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.93),
+      rgba(255, 255, 255, 0.86)
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(15, 110, 130, 0.03) 18px,
+      rgba(15, 110, 130, 0.03) 36px
+    );
 }
 
-main {
-    min-height: 100%;
+.app-shell.mode-phone {
+  width: min(calc(100vw - 2rem), calc((100dvh - 2rem) * 9 / 16), 710px);
+  aspect-ratio: 9 / 16;
+}
+
+.app-shell.mode-16x9 {
+  width: min(calc(100vw - 2rem), calc((100dvh - 2rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+.app-shell.mode-auto {
+  width: min(calc(100vw - 2rem), calc((100dvh - 2rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 900px) {
+  .app-shell.mode-auto {
+    width: min(calc(100vw - 1rem), calc((100dvh - 1rem) * 9 / 16), 710px);
+    aspect-ratio: 9 / 16;
+  }
+}
+
+main,
+.content {
+  height: 100%;
+  min-height: 0;
 }
 
 .content {
-    min-height: 100%;
+  overflow: auto;
 }
 
-@media (max-width: 710px) {
-    .phone {
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-    }
+@media (max-width: 900px) {
+  .app-shell.mode-16x9 {
+    width: 100vw;
+    aspect-ratio: auto;
+    height: 100dvh;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }

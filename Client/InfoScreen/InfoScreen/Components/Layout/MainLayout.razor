@@ -1,9 +1,21 @@
 @inherits LayoutComponentBase
+@inject IConfiguration Configuration
 
-<div class="phone">
+<div class="app-shell @LayoutModeClass">
     <main>
         <article class="content pb-3">
             @Body
         </article>
     </main>
 </div>
+
+@code {
+
+    private string LayoutModeClass =>
+        (Configuration["UiSettings:LayoutMode"] ?? "auto").ToLowerInvariant() switch
+        {
+            "phone" => "mode-phone",
+            "screen16x9" => "mode-16x9",
+            _ => "mode-auto"
+        };
+}

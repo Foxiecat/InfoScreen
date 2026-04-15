@@ -11,10 +11,10 @@
   --space-6: 2rem;
   --space-7: 3rem;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.85rem;
-  --radius-lg: 1.2rem;
-  --radius-xl: 1.6rem;
+  --radius-small: 0.5rem;
+  --radius-medium: 0.85rem;
+  --radius-large: 1.2rem;
+  --radius-xlarge: 1.6rem;
 
   --color-bg: #e9f1f4;
   --color-bg-secondary: #d8e6ed;
@@ -64,6 +64,7 @@ body {
     ),
     linear-gradient(135deg, var(--color-bg), var(--color-bg-secondary));
   font-family: var(--font-body);
+  padding: clamp(0.5rem, 1.2vw, 1.25rem);
 }
 
 h1,
@@ -105,7 +106,7 @@ p {
 .page-note {
   margin-bottom: var(--space-4);
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-medium);
   background-color: var(--color-accent-soft);
   color: var(--color-accent-strong);
   font-size: 0.95rem;
