@@ -3,15 +3,14 @@
 @using InfoScreen.Ui
 
 <div class="firmakort" @onclick="() => OnClick.InvokeAsync(Company)">
-    <img src="@CompanyPresentation.GetLogoPath(Company, Anonymize)" class="kort-logo" alt="Logo" />
+    <img src="@CompanyPresentation.GetLogoPath(Company)" class="kort-logo" alt="Logo" />
     <div>
-        <strong>@CompanyPresentation.GetName(Company, Anonymize)</strong><br />
-        Etasje: @CompanyPresentation.GetFloor(Company, Anonymize)
+        <strong>@CompanyPresentation.GetName(Company)</strong><br />
+        Etasje: @CompanyPresentation.GetFloor(Company)
     </div>
 </div>
 
 @code {
     [Parameter, EditorRequired] public Company Company { get; set; } = null!;
     [Parameter] public EventCallback<Company> OnClick { get; set; }
-    [Parameter] public bool Anonymize { get; set; }
 }

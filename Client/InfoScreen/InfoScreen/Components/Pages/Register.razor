@@ -1,35 +1,37 @@
 @page "/register"
 @rendermode InteractiveServer
 
-<Topbar NavigateTo="/firmaliste" />
-<div class="auth-container">
-    <h2>Registrer</h2>
+<div class="screen active">
+    <Topbar NavigateTo="/firmaliste" />
+    <div class="auth-container">
+        <h2>Registrer</h2>
 
-    @if (errorMessage != null)
-    {
-        <p class="error">@errorMessage</p>
-    }
-    @if (successMessage != null)
-    {
-        <p class="success">@successMessage</p>
-    }
+        @if (errorMessage != null)
+        {
+            <p class="error">@errorMessage</p>
+        }
+        @if (successMessage != null)
+        {
+            <p class="success">@successMessage</p>
+        }
 
-    <div class="form-group">
-        <label>Navn:</label>
-        <input type="text" @bind="username" placeholder="Brukernavn" />
+        <div class="form-group">
+            <label>Navn:</label>
+            <input type="text" @bind="username" placeholder="Brukernavn" />
+        </div>
+
+        <div class="form-group">
+            <label>Passord:</label>
+            <input type="password" @bind="password" placeholder="Passord" />
+        </div>
+
+        <div class="form-group">
+            <label>Bekreft Passord:</label>
+            <input type="password" @bind="confirmPassword" placeholder="Bekreft Passord" />
+        </div>
+
+        <button @onclick="HandleRegister" disabled="@isLoading">
+            @(isLoading ? "Registrerer..." : "Registrer")
+        </button>
     </div>
-
-    <div class="form-group">
-        <label>Passord:</label>
-        <input type="password" @bind="password" placeholder="Passord" />
-    </div>
-
-    <div class="form-group">
-        <label>Bekreft Passord:</label>
-        <input type="password" @bind="confirmPassword" placeholder="Bekreft Passord" />
-    </div>
-
-    <button @onclick="HandleRegister" disabled="@isLoading">
-        @(isLoading ? "Registrerer..." : "Registrer")
-    </button>
 </div>

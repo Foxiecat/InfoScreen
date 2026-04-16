@@ -12,13 +12,13 @@ public partial class ImageStorageService(
     public async Task<string> SaveImageAsync(IBrowserFile file, string subfolder)
     {
         string safeSubfolder = GetSafeSubfolder(subfolder);
-        string folder = Path.Combine(environment.WebRootPath, "images", safeSubfolder);
+        string folder = Path.Combine(environment.WebRootPath, "gfx", safeSubfolder);
         Directory.CreateDirectory(folder);
 
         string extension = Path.GetExtension(file.Name);
         string fileName = $"{Guid.NewGuid():N}{extension}";
         string fullPath = Path.Combine(folder, fileName);
-        string relativePath = $"images/{safeSubfolder}/{fileName}";
+        string relativePath = $"gfx/{safeSubfolder}/{fileName}";
 
         await using FileStream stream = new(fullPath, FileMode.Create);
         await file.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024).CopyToAsync(stream);
@@ -35,7 +35,7 @@ public partial class ImageStorageService(
         }
 
         string normalized = path.Replace('\\', '/').TrimStart('/');
-        if (!normalized.StartsWith("images/", StringComparison.OrdinalIgnoreCase))
+        if (!normalized.StartsWith("gfx/", StringComparison.OrdinalIgnoreCase))
         {
             return;
         }
@@ -48,12 +48,9 @@ public partial class ImageStorageService(
     private static string GetSafeSubfolder(string subfolder)
     {
         string normalized = subfolder.Trim();
-        if (!ValidFolderPattern.IsMatch(normalized))
-        {
-            throw new ArgumentException("Subfolder contains invalid characters.", nameof(subfolder));
-        }
-
-        return normalized;
+        return !ValidFolderPattern.IsMatch(normalized)
+            ? throw new ArgumentException("Subfolder contains invalid characters.", nameof(subfolder))
+            : normalized;
     }
 
     [LoggerMessage(LogLevel.Information, "Image saved. Path: {Path}")]

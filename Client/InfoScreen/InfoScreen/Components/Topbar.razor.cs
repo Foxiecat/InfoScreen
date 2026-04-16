@@ -1,10 +1,14 @@
 using InfoScreen.Authentication;
+using InfoScreen.Ui;
 using Microsoft.AspNetCore.Components;
 
 namespace InfoScreen.Components;
 
 public partial class Topbar
 {
+    [CascadingParameter]
+    public LayoutOrientation Orientation { get; set; }
+
     [Inject]
     public CustomAuthenticationStateProvider AuthProvider { get; set; } = null!;
 

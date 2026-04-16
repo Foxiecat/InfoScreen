@@ -1,20 +1,18 @@
 using InfoScreen.Authentication;
+using InfoScreen.Ui;
 using Microsoft.AspNetCore.Components;
 
 namespace InfoScreen.Components.Pages;
 
 public partial class Home : ComponentBase
 {
+    [CascadingParameter]
+    public LayoutOrientation Orientation { get; set; }
+
     private static readonly IReadOnlyList<string> DefaultSliderImages =
     [
         "/gfx/sliderimg3.png",
         "/gfx/sliderimg2.png",
-    ];
-
-    private static readonly IReadOnlyList<string> DefaultAnonymizedSliderImages =
-    [
-        "/images/placeholders/slider-anon-1.svg",
-        "/images/placeholders/slider-anon-2.svg",
     ];
 
     [Inject]
@@ -29,7 +27,6 @@ public partial class Home : ComponentBase
     private List<string> sliderImages = [];
     private string BrandName => Configuration["UiSettings:BrandName"] ?? "InfoScreen";
     private string BrandTagline => Configuration["UiSettings:BrandTagline"] ?? "Finn bedrifter raskt";
-    private bool IsAnonymized => Configuration.GetValue<bool>("UiSettings:AnonymizeData");
 
     protected override void OnInitialized()
     {
@@ -48,14 +45,13 @@ public partial class Home : ComponentBase
 
     private List<string> ResolveSliderImages()
     {
-        var section = IsAnonymized ? "UiSettings:AnonymizedSliderImages" : "UiSettings:SliderImages";
-        List<string> configured = ReadImageList(section);
+        List<string> configured = ReadImageList("UiSettings:SliderImages");
         if (configured.Count > 0)
         {
             return configured;
         }
 
-        return (IsAnonymized ? DefaultAnonymizedSliderImages : DefaultSliderImages).ToList();
+        return DefaultSliderImages.ToList();
     }
 
     private List<string> ReadImageList(string sectionPath)

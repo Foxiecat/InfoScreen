@@ -1,8 +1,9 @@
 @using Microsoft.AspNetCore.Components.Authorization
 
-<div class="topbar">
-    <button class="tilbake" @onclick="Tilbake">←</button>
-    @if (!IsKioskMode)
+<div class="topbar @(Orientation == LayoutOrientation.Horizontal ? "topbar-horizontal" : "")">
+    <button class="tilbake" @onclick="Tilbake">&#x2190;</button>
+
+    @if (Orientation != LayoutOrientation.Horizontal && !IsKioskMode)
     {
         <AuthorizeView>
             <Authorized>
@@ -15,6 +16,7 @@
             </NotAuthorized>
         </AuthorizeView>
     }
+
     @if (ShowSearch)
     {
         <input placeholder="Søk firma..." @oninput="SearchFirma"/>

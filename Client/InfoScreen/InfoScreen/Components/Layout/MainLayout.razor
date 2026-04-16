@@ -1,21 +1,108 @@
 @inherits LayoutComponentBase
 @inject IConfiguration Configuration
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.Authorization
 
-<div class="app-shell @LayoutModeClass">
-    <main>
-        <article class="content pb-3">
-            @Body
-        </article>
-    </main>
-</div>
+<CascadingValue Value="@Orientation">
+    <div class="app-shell @LayoutModeClass @OrientationClass">
+        @switch (Orientation)
+        {
+            case LayoutOrientation.Horizontal:
+            {
+                <nav class="sidebar">
+                    <div class="sidebar-brand">
+                        <span class="sidebar-brand-name">@BrandName</span>
+                    </div>
+                    <div class="sidebar-nav">
+                        <button class="sidebar-link" @onclick='() => Navigation.NavigateTo("/")'>
+                            <span class="sidebar-icon">🏠</span> Hjem
+                        </button>
+                        <button class="sidebar-link" @onclick='() => Navigation.NavigateTo("/firmaliste")'>
+                            <span class="sidebar-icon">📋</span> Firmaliste
+                        </button>
+                    </div>
+                    @if (!IsKioskMode)
+                    {
+                        <div class="sidebar-auth">
+                            <AuthorizeView>
+                                <Authorized>
+                                    <button class="sidebar-link" @onclick='() => Navigation.NavigateTo("/addfirma")'>
+                                        <span class="sidebar-icon">➕</span> Nytt Firma
+                                    </button>
+                                </Authorized>
+                            </AuthorizeView>
+                        </div>
+                    }
+                </nav>
+                <main>
+                    <article class="content">
+                        @Body
+                    </article>
+                </main>
+                break;
+            }
+            case LayoutOrientation.Vertical:
+                <main>
+                    <article class="content pb-3">
+                        @Body
+                    </article>
+                </main>
+                break;
+        }
+    </div>
+</CascadingValue>
 
 @code {
+    private string BrandName => Configuration["UiSettings:BrandName"] ?? "InfoScreen";
+    private bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
 
-    private string LayoutModeClass =>
-        (Configuration["UiSettings:LayoutMode"] ?? "auto").ToLowerInvariant() switch
-        {
-            "phone" => "mode-phone",
-            "screen16x9" => "mode-16x9",
-            _ => "mode-auto"
-        };
+    private string LayoutModeRaw =>
+        (Configuration["UiSettings:LayoutMode"] ?? "auto").ToLowerInvariant();
+
+    private bool IsAutoMode => LayoutModeRaw is not ("phone" or "screen16x9");
+    private bool _isPortrait;
+    private DotNetObjectReference<MainLayout>? _dotNetRef;
+
+    private LayoutOrientation Orientation => LayoutModeRaw switch
+    {
+        "phone" => LayoutOrientation.Vertical,
+        "screen16x9" => LayoutOrientation.Horizontal,
+        _ => _isPortrait ? LayoutOrientation.Vertical : LayoutOrientation.Horizontal
+    };
+
+    private string LayoutModeClass => LayoutModeRaw switch
+    {
+        "phone" => "mode-phone",
+        "screen16x9" => "mode-16x9",
+        _ => "mode-auto"
+    };
+
+    private string OrientationClass =>
+        Orientation == LayoutOrientation.Horizontal ? "layout-horizontal" : "layout-vertical";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || !IsAutoMode) return;
+
+        _isPortrait = await JS.InvokeAsync<bool>("layoutInterop.isPortrait");
+        StateHasChanged();
+
+        _dotNetRef = DotNetObjectReference.Create(this);
+        await JS.InvokeVoidAsync("layoutInterop.listenForOrientationChange", _dotNetRef);
+    }
+
+    [JSInvokable]
+    public void OnOrientationChanged(bool isPortrait)
+    {
+        if (_isPortrait == isPortrait) return;
+        _isPortrait = isPortrait;
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        _dotNetRef?.Dispose();
+    }
 }

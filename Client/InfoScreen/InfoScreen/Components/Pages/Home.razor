@@ -1,15 +1,28 @@
 @page "/"
 
-<div class="screen active home-screen">
-    <div class="frontpage_headline">
-        <p class="home-label">Directory</p>
-        <h1>@BrandName</h1>
-        <p class="home-subtitle">@BrandTagline</p>
-        @if (IsAnonymized)
-        {
-            <p class="page-note">Anonym visning er aktivert for offentlig visning.</p>
-        }
+@if (Orientation == LayoutOrientation.Horizontal)
+{
+    <div class="screen active home-screen home-horizontal">
+        <div class="home-info-panel">
+            <p class="home-label">Directory</p>
+            <h1>@BrandName</h1>
+            <p class="home-subtitle">@BrandTagline</p>
+            <button @onclick="RedirectToFirmaliste" class="frontpage_btn">Utforsk firmalisten</button>
+        </div>
+        <div class="home-media-panel">
+            <SliderComponent Images="@sliderImages" OnClick="RedirectToFirmaliste" />
+        </div>
     </div>
-    <SliderComponent Images="@sliderImages" OnClick="RedirectToFirmaliste" />
-    <button @onclick="RedirectToFirmaliste" class="frontpage_btn">Utforsk firmalisten</button>
-</div>
+}
+else
+{
+    <div class="screen active home-screen home-vertical">
+        <div class="frontpage_headline">
+            <p class="home-label">Directory</p>
+            <h1>@BrandName</h1>
+            <p class="home-subtitle">@BrandTagline</p>
+        </div>
+        <SliderComponent Images="@sliderImages" OnClick="RedirectToFirmaliste" />
+        <button @onclick="RedirectToFirmaliste" class="frontpage_btn">Utforsk firmalisten</button>
+    </div>
+}

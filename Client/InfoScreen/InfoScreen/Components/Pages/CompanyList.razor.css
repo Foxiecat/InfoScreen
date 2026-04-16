@@ -1,3 +1,4 @@
+/* ── Vertical grid (default, narrow scrollable list) ── */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -5,12 +6,30 @@
   padding: var(--space-4);
 }
 
-.page-note {
-  margin: var(--space-3) 0 0;
-}
-
 @media (max-width: 680px) {
   .grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ── Horizontal grid (wider cards, more columns) ── */
+.grid-horizontal {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: var(--space-4);
+}
+
+.company-list-horizontal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.company-list-horizontal .company-container {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.page-note {
+  margin: var(--space-3) 0 0;
 }
