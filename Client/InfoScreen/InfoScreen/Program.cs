@@ -18,6 +18,7 @@ public class Program
             .AddInteractiveWebAssemblyComponents();
 
         builder.Services.AddScoped<ImageStorageService>();
+        builder.Services.AddScoped<ExampleCompanyDataService>();
         builder.Services.AddScoped<CompanyStateContainer>();
         builder.Services.AddScoped<AuthorizationMessageHandler>();
         builder.Services.AddScoped<CustomAuthenticationStateProvider>();

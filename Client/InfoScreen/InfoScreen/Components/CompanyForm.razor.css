@@ -4,14 +4,14 @@
 }
 
 
-.companydetails .companyname-row {
+.companydetails .companylogo-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
-::deep .companydetails .companyname-row input.h2 {
+::deep .companydetails .companylogo-row input.h2 {
   font-size: clamp(1.35rem, 4vw, 2rem);
   font-weight: 600;
   margin: 0;
@@ -187,7 +187,7 @@
 }
 
 @media (max-width: 560px) {
-  .companydetails .companyname-row {
+  .companydetails .companylogo-row {
     align-items: flex-start;
     flex-direction: column;
   }

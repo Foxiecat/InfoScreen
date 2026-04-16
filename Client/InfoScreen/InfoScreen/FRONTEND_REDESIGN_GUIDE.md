@@ -6,40 +6,34 @@ This project now has two refactor anchors:
    Contains the visual system (colors, typography, spacing, radius, shadows).
 
 2. `UiSettings` in `appsettings.json`
-   Controls the brand label and anonymized presentation.
+   Controls the brand label, slider images, and demo data mode.
 
 ## Quick Start
 
 1. Set your identity in `appsettings.json`:
    - `UiSettings:BrandName`
    - `UiSettings:BrandTagline`
-   - `UiSettings:SliderImages` (normal mode slides)
-   - `UiSettings:AnonymizedSliderImages` (public/anonymized slides)
-2. Pick public/private mode:
-   - `UiSettings:AnonymizeData` = `true` to mask company details in the UI.
+   - `UiSettings:SliderImages`
+2. Optional demo dataset:
+   - `UiSettings:UseExampleCompanies` = `true` to load local JSON data.
+   - `UiSettings:ExampleCompaniesFile` (defaults to `/data/example-companies.json`).
 3. Tune style in one place:
    - Edit CSS variables in `wwwroot/css/tokens.css`.
 
-## What Is Anonymized
+## Company Media Fallbacks
 
-When `UiSettings:AnonymizeData` is `true`, pages use `Ui/CompanyPresentation.cs` to mask:
+`Ui/CompanyPresentation.cs` now always shows real company text and uses static fallback SVG files when logo/map paths are missing:
 
-- Company name (`Studio ###`)
-- Email
-- Phone
-- Floor/info text
-- Logo/map image (placeholder assets)
-
-The backend data is unchanged. This is a display layer only.
+- `/gfx/placeholders/company-logo.svg`
+- `/gfx/placeholders/company-map.svg`
 
 ## Home Slider
 
 `Home.razor.cs` now resolves slider images from config:
 
 - `UiSettings:SliderImages`
-- `UiSettings:AnonymizedSliderImages`
 
-If a list is missing or empty, the app uses built-in fallback images.
+If the list is missing or empty, the app uses built-in fallback images from `/gfx`.
 
 ## Recommended Refactor Sequence
 
@@ -61,5 +55,5 @@ If a list is missing or empty, the app uses built-in fallback images.
 ## Why This Structure Helps
 
 - Visual rebrand now means changing variables instead of rewriting many components.
-- Public demo mode and private admin mode can use the same API data safely.
+- Demo mode can use local static company data without relying on the API.
 - Core UI behavior remains the same, reducing regression risk during redesign.

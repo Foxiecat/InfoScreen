@@ -1,18 +1,22 @@
+/* ── Vertical layout (stacked, current default) ── */
 .companydetails {
     padding: var(--space-4);
     text-align: left;
 }
-.companydetails .companyname-row {
+
+.companydetails .companylogo-row {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    align-items: flex-start;
+    justify-content: center;
     gap: 1rem;
 }
+
 .companydetails #companyname {
     margin: 0;
     font-size: clamp(1.4rem, 4vw, 2rem);
     font-weight: 600;
 }
+
 .companydetails #logo {
     width: 118px;
     height: auto;
@@ -20,29 +24,98 @@
     border-radius: var(--radius-medium);
     border: 1px solid var(--color-border);
     background: #ffffff;
-    padding: 0.3rem;
+    padding: var(--space-4)
 }
+
 .companydetails .map-section {
     margin-top: 1.5rem;
 }
+
 .companydetails .map-section h4 {
     font-weight: 600;
 }
+
 .companydetails .map-section img {
     margin-top: 1rem;
     width: 100%;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-medium);
 }
-.logo {
-    width: 100px;
-    height: auto;
-    margin-bottom: 1rem;
-}
 
 @media (max-width: 560px) {
-    .companydetails .companyname-row {
+    .companydetails .companylogo-row {
         align-items: flex-start;
         flex-direction: column;
     }
+}
+
+/* ── Horizontal layout (info left, map right) ── */
+.company-detail-horizontal {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.detail-columns {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-6);
+    padding: var(--space-5);
+    flex: 1;
+    min-height: 0;
+    align-items: start;
+}
+
+.detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.detail-info .companylogo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.detail-info #companyname {
+    margin: 0;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 600;
+}
+
+.detail-info #logo {
+    width: 140px;
+    height: auto;
+    flex: 0 0 auto;
+    border-radius: var(--radius-medium);
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+    padding: 0.4rem;
+}
+
+.detail-contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.detail-location h4 {
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+}
+
+.detail-map {
+    display: flex;
+    align-items: start;
+    height: 100%;
+}
+
+.detail-map img {
+    width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
 }

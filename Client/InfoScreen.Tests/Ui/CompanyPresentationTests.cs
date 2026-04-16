@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using InfoScreen.Models;
 using InfoScreen.Ui;
 
@@ -7,47 +6,35 @@ namespace InfoScreen.Tests.Ui;
 public class CompanyPresentationTests
 {
     [Fact]
-    public void GetName_ReturnsDeterministicStudioCode_WhenAnonymized()
+    public void GetName_ReturnsOriginalName()
     {
         Company company = CreateCompany();
 
-        string first = CompanyPresentation.GetName(company, anonymize: true);
-        string second = CompanyPresentation.GetName(company, anonymize: true);
-
-        Assert.Equal(first, second);
-        Assert.Matches(new Regex("^Studio [0-9]{3}$"), first);
+        Assert.Equal(company.Name, CompanyPresentation.GetName(company));
     }
 
     [Fact]
-    public void Presentation_ReturnsOriginalValues_WhenNotAnonymized()
+    public void Presentation_ReturnsOriginalValues_WhenCompanyHasData()
     {
         Company company = CreateCompany();
 
-        Assert.Equal(company.Name, CompanyPresentation.GetName(company, anonymize: false));
-        Assert.Equal(company.Email, CompanyPresentation.GetEmail(company, anonymize: false));
-        Assert.Equal(company.Phone, CompanyPresentation.GetPhone(company, anonymize: false));
-        Assert.Equal(company.Floor, CompanyPresentation.GetFloor(company, anonymize: false));
-        Assert.Equal(company.Info, CompanyPresentation.GetInfo(company, anonymize: false));
-        Assert.Equal("/images/logos/logo.png", CompanyPresentation.GetLogoPath(company, anonymize: false));
-        Assert.Equal("/images/maps/map.png", CompanyPresentation.GetMapPath(company, anonymize: false));
+        Assert.Equal(company.Email, CompanyPresentation.GetEmail(company));
+        Assert.Equal(company.Phone, CompanyPresentation.GetPhone(company));
+        Assert.Equal(company.Floor, CompanyPresentation.GetFloor(company));
+        Assert.Equal(company.Info, CompanyPresentation.GetInfo(company));
+        Assert.Equal("/images/logos/logo.png", CompanyPresentation.GetLogoPath(company));
+        Assert.Equal("/images/maps/map.png", CompanyPresentation.GetMapPath(company));
     }
 
     [Fact]
-    public void Presentation_ReturnsAnonymizedAndFallbackValues_WhenAnonymizedOrPathsMissing()
+    public void Presentation_ReturnsFallbackPaths_WhenLogoOrMapIsMissing()
     {
         Company company = CreateCompany();
         company.Logo = "";
         company.Map = "";
 
-        Assert.Equal("hidden@private.local", CompanyPresentation.GetEmail(company, anonymize: true));
-        Assert.Equal("XX XX XX XX", CompanyPresentation.GetPhone(company, anonymize: true));
-        Assert.Equal("Skjult", CompanyPresentation.GetFloor(company, anonymize: true));
-        Assert.Equal("Detaljer er skjult i anonym modus.", CompanyPresentation.GetInfo(company, anonymize: true));
-        Assert.Equal("/images/placeholders/company-logo.svg", CompanyPresentation.GetLogoPath(company, anonymize: true));
-        Assert.Equal("/images/placeholders/company-map.svg", CompanyPresentation.GetMapPath(company, anonymize: true));
-
-        Assert.Equal("/images/placeholders/company-logo.svg", CompanyPresentation.GetLogoPath(company, anonymize: false));
-        Assert.Equal("/images/placeholders/company-map.svg", CompanyPresentation.GetMapPath(company, anonymize: false));
+        Assert.Equal("/gfx/placeholders/company-logo.svg", CompanyPresentation.GetLogoPath(company));
+        Assert.Equal("/gfx/placeholders/company-map.svg", CompanyPresentation.GetMapPath(company));
     }
 
     [Fact]
@@ -55,11 +42,7 @@ public class CompanyPresentationTests
     {
         Company company = CreateCompany();
 
-        string searchTextAnonymized = CompanyPresentation.GetSearchText(company, anonymize: true);
-        string searchTextOriginal = CompanyPresentation.GetSearchText(company, anonymize: false);
-
-        Assert.Equal(CompanyPresentation.GetName(company, anonymize: true), searchTextAnonymized);
-        Assert.Equal(company.Name, searchTextOriginal);
+        Assert.Equal(company.Name, CompanyPresentation.GetSearchText(company));
     }
 
     private static Company CreateCompany() =>

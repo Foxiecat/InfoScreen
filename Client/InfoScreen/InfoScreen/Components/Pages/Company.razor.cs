@@ -1,11 +1,15 @@
 using InfoScreen.Containers;
 using InfoScreen.HttpClients;
+using InfoScreen.Ui;
 using Microsoft.AspNetCore.Components;
 
 namespace InfoScreen.Components.Pages;
 
 public partial class Company
 {
+    [CascadingParameter]
+    public LayoutOrientation Orientation { get; set; }
+
     [Inject]
     CompanyHttpClient Http { get; set; } = null!;
 
@@ -23,7 +27,6 @@ public partial class Company
     private Confirm? _confirm;
     private Models.Company? selectedFirma;
     private bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
-    private bool IsAnonymized => Configuration.GetValue<bool>("UiSettings:AnonymizeData");
 
     protected override async Task OnInitializedAsync()
     {

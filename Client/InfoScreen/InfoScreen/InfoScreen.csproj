@@ -28,4 +28,14 @@
       </Content>
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="wwwroot\gfx\maps\" />
+      <Folder Include="wwwroot\gfx\logos\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="wwwroot\images\placeholders\company-logo.svg" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\placeholders\company-map.svg" />
+    </ItemGroup>
+
 </Project>

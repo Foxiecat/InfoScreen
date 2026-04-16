@@ -1,0 +1,122 @@
+[
+  {
+    "id": "eaf01f8a-1b85-4ce9-8461-56b2ccf9ab11",
+    "name": "Studio 945",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio945@example.local",
+    "phone": "40000001",
+    "floor": "1",
+    "info": "Creative strategy and campaign production.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "25ec735f-5726-4f14-9c76-b2e01f20fca6",
+    "name": "Studio 773",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio773@example.local",
+    "phone": "40000002",
+    "floor": "2",
+    "info": "Architecture, interiors, and tenant planning.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "fa9cfef3-6453-4e75-b809-c2af4f47f1b5",
+    "name": "Studio 612",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio612@example.local",
+    "phone": "40000003",
+    "floor": "2",
+    "info": "Risk advisory and insurance operations.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "0923c7a3-6e61-4a90-a7f5-68f5c3f72ca5",
+    "name": "Studio 508",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio508@example.local",
+    "phone": "40000004",
+    "floor": "3",
+    "info": "People operations and leadership coaching.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "e0977031-917f-4d56-b99f-97e37a20cfad",
+    "name": "Studio 441",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio441@example.local",
+    "phone": "40000005",
+    "floor": "3",
+    "info": "Data engineering and platform modernization.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "527063f8-7d2a-4e8e-8d52-37953d5e5d7f",
+    "name": "Studio 389",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio389@example.local",
+    "phone": "40000006",
+    "floor": "4",
+    "info": "Testing, compliance, and quality assurance.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "e17dcfda-bff1-4161-8ff8-49c391ef50bc",
+    "name": "Studio 274",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio274@example.local",
+    "phone": "40000007",
+    "floor": "4",
+    "info": "Product squads for web and app delivery.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "8268668d-edac-4faa-8968-fb7780eb365a",
+    "name": "Studio 223",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio223@example.local",
+    "phone": "40000008",
+    "floor": "5",
+    "info": "Market intelligence and B2B prospecting.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "17ac61d2-4e50-4ded-bd4f-c4e8f0f0e0fd",
+    "name": "Studio 198",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio198@example.local",
+    "phone": "40000009",
+    "floor": "5",
+    "info": "Managed infrastructure and cloud support.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "1434feb7-46a5-40d0-9f7d-aa63a2f74349",
+    "name": "Studio 157",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio157@example.local",
+    "phone": "40000010",
+    "floor": "6",
+    "info": "Voice and accessibility technology lab.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "ea9c37ec-9393-44d7-9348-8efe40bf2b0f",
+    "name": "Studio 122",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio122@example.local",
+    "phone": "40000011",
+    "floor": "6",
+    "info": "Accounting and financial operations hub.",
+    "map": "gfx/placeholders/company-map.svg"
+  },
+  {
+    "id": "63c8fdf0-321f-4b57-88b2-f4d48e3721de",
+    "name": "Studio 101",
+    "logo": "gfx/placeholders/company-logo.svg",
+    "email": "studio101@example.local",
+    "phone": "40000012",
+    "floor": "7",
+    "info": "Public sector design and advisory services.",
+    "map": "gfx/placeholders/company-map.svg"
+  }
+]
