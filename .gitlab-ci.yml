@@ -1,13 +1,15 @@
 stages:
   - build
   - test
-  # - package
+
+workflow:
+  rules:
+    - if: $CI_MERGE_REQUEST_IID
+    - if: $CI_COMMIT_BRANCH == "main"
 
 variables:
-  # Define Configuration (Release is standard for CI/CD)
   BUILD_CONFIGURATION: Release
-  # Speed up NuGet by caching the packages
-  NUGET_PACKAGES_LOOKUP: .nuget/packages
+  NUGET_PACKAGES: .nuget/packages
 
 cache:
   key: "$CI_COMMIT_REF_SLUG"
@@ -22,30 +24,36 @@ build-job:
     - dotnet build --no-restore -c $BUILD_CONFIGURATION
   artifacts:
     paths:
-      - "**/bin/"
-      - "**/obj/"
+      - Server/InfoScreen.Api/bin/
+      - Server/InfoScreen.Api/obj/
+      - Server/InfoScreen.Api.Tests/bin/
+      - Server/InfoScreen.Api.Tests/obj/
+      - Client/InfoScreen/InfoScreen/bin/
+      - Client/InfoScreen/InfoScreen/obj/
+      - Client/InfoScreen/InfoScreen.Client/bin/
+      - Client/InfoScreen/InfoScreen.Client/obj/
+      - Client/InfoScreen.Tests/bin/
+      - Client/InfoScreen.Tests/obj/
     expire_in: 1 hour
 
 test-server:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:10.0
+  needs: [build-job]
   script:
-    - dotnet test Server/InfoScreen.Api.Tests/InfoScreen.Api.Tests.csproj --no-build -c $BUILD_CONFIGURATION
+    - dotnet test Server/InfoScreen.Api.Tests/InfoScreen.Api.Tests.csproj --no-build -c $BUILD_CONFIGURATION --logger "junit;LogFilePath=results.xml"
+  artifacts:
+    when: always
+    reports:
+      junit: Server/InfoScreen.Api.Tests/results.xml
 
 test-client:
   stage: test
   image: mcr.microsoft.com/dotnet/sdk:10.0
+  needs: [build-job]
   script:
-    - dotnet test Client/InfoScreen.Tests/InfoScreen.Tests.csproj --no-build -c $BUILD_CONFIGURATION
-
-# Optional: Build Docker Images if you want to deploy containers
-# build-docker-server:
-#   stage: package
-#   image: docker:latest
-#   services:
-#     - docker:dind
-#   script:
-#     - docker build -f Dockerfile.Server -t $CI_REGISTRY_IMAGE/server:$CI_COMMIT_SHA .
-#     - docker build -f Dockerfile.Client -t $CI_REGISTRY_IMAGE/client:$CI_COMMIT_SHA .
-#   only:
-#     - main
+    - dotnet test Client/InfoScreen.Tests/InfoScreen.Tests.csproj --no-build -c $BUILD_CONFIGURATION --logger "junit;LogFilePath=results.xml"
+  artifacts:
+    when: always
+    reports:
+      junit: Client/InfoScreen.Tests/results.xml
