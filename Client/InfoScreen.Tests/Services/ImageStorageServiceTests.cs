@@ -20,7 +20,7 @@ public class ImageStorageServiceTests
 
             string relativePath = await sut.SaveImageAsync(file, "logos");
 
-            Assert.StartsWith("images/logos/", relativePath, StringComparison.Ordinal);
+            Assert.StartsWith("gfx/logos/", relativePath, StringComparison.Ordinal);
             Assert.EndsWith(".png", relativePath, StringComparison.OrdinalIgnoreCase);
 
             string fullPath = Path.Combine(webRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
@@ -59,13 +59,13 @@ public class ImageStorageServiceTests
         string webRoot = CreateTempDirectory();
         try
         {
-            string fullPath = Path.Combine(webRoot, "images", "maps", "map.png");
+            string fullPath = Path.Combine(webRoot, "gfx", "maps", "map.png");
             Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
             File.WriteAllBytes(fullPath, [9, 8, 7]);
 
             ImageStorageService sut = new(new StubWebHostEnvironment(webRoot), NullLogger<ImageStorageService>.Instance);
 
-            sut.RemoveImageAsync("images/maps/map.png");
+            sut.RemoveImageAsync("gfx/maps/map.png");
 
             Assert.False(File.Exists(fullPath));
         }
