@@ -100,4 +100,4 @@ The following environment variables can be set in `docker-compose.yml` or via a 
 
 ## License
 
-MIT License - see LICENSE for details.
+MIT License - see [LICENSE](https://gitlab.com/Foxiecat/infoscreen/-/blob/main/LICENSE) for details.
