@@ -6,8 +6,8 @@
 
 .companydetails .companylogo-row {
     display: flex;
-    align-items: flex-start;
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
     gap: 1rem;
 }
 
