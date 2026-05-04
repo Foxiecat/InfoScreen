@@ -7,7 +7,7 @@ public partial class ImageStorageService(
     IWebHostEnvironment environment,
     ILogger<ImageStorageService> logger)
 {
-    private static readonly Regex ValidFolderPattern = new("^[a-zA-Z0-9_-]+$", RegexOptions.Compiled);
+    private static readonly Regex ValidFolderPattern = ValidFolderPatternRegex();
 
     public async Task<string> SaveImageAsync(IBrowserFile file, string subfolder)
     {
@@ -55,4 +55,7 @@ public partial class ImageStorageService(
 
     [LoggerMessage(LogLevel.Information, "Image saved. Path: {Path}")]
     static partial void LogImageSavedPath(ILogger<ImageStorageService> logger, string Path);
+
+    [GeneratedRegex("^[a-zA-Z0-9_-]+$", RegexOptions.Compiled)]
+    private static partial Regex ValidFolderPatternRegex();
 }

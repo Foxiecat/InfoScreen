@@ -26,6 +26,7 @@ public partial class Company
     public Guid Id { get; set; }
     private Confirm? _confirm;
     private Models.Company? selectedFirma;
+    private static string _screenClass = "screen active";
     private bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
 
     protected override async Task OnInitializedAsync()

@@ -17,6 +17,9 @@ public partial class CompanyList
     [Inject] public IConfiguration Configuration { get; set; } = null!;
     [Inject] public ExampleCompanyDataService ExampleCompanyData { get; set; } = null!;
 
+    private static string _screenClass = "screen active";
+    private static string _gridClass = "grid";
+
     public List<Models.Company> filteredFirmaer = [];
     public bool IsKioskMode => Configuration.GetValue<bool>("UiSettings:KioskMode");
     private bool UseExampleCompanies => Configuration.GetValue<bool>("UiSettings:UseExampleCompanies");
