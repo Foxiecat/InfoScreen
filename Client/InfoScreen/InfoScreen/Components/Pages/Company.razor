@@ -5,45 +5,22 @@
 
 @if (selectedFirma != null)
 {
-    // TODO: Bli kvitt duplicate
     @if (Orientation == LayoutOrientation.Horizontal)
     {
-        _screenClass = "screen active company-detail-horizontal";
-    }
-    <div class="@_screenClass">
+        <div class="screen active company-detail-horizontal">
             <Topbar NavigateTo="/firmaliste"/>
             <div class="detail-columns">
                 <div class="detail-info">
-                    @if (Orientation == LayoutOrientation.Horizontal)
-                    {
-                        <div class="companylogo-row">
-                            <h2 id="companyname">@CompanyPresentation.GetName(selectedFirma)</h2>
-                            <img id="logo" src="@CompanyPresentation.GetLogoPath(selectedFirma)" alt="Firmalogo" />
-                        </div>
-                        <div class="detail-contact">
-                            <p><strong>E-post:</strong> @CompanyPresentation.GetEmail(selectedFirma)</p>
-                            <p><strong>Telefon (+47):</strong> @CompanyPresentation.GetPhone(selectedFirma)</p>
-                        </div>
-                        <div class="detail-location">
-                            <h4>Finn veien:</h4>
-                            <p><strong>Etasje:</strong> @CompanyPresentation.GetFloor(selectedFirma). @CompanyPresentation.GetInfo(selectedFirma)</p>
-                        </div>
-                        <div class="map-section">
-                            <img src="@CompanyPresentation.GetMapPath(selectedFirma)" alt="Kart over kontorplassering" />
-                        </div>
-                    }
-                    else
-                    {
                         <img id="logo" src="@CompanyPresentation.GetLogoPath(selectedFirma)" alt="Firmalogo"/>
-                        <h2 id="companyname">@CompanyPresentation.GetName(selectedFirma)</h2>
+                    <h2 id="companyname">@CompanyPresentation.GetName(selectedFirma)</h2>
+                    <div class="detail-contact">
                         <p><strong>E-post:</strong> @CompanyPresentation.GetEmail(selectedFirma)</p>
                         <p><strong>Telefon (+47):</strong> @CompanyPresentation.GetPhone(selectedFirma)</p>
-                        <div class="map-section">
-                            <h4>Finn veien:</h4>
-                            <p><strong>Etasje:</strong> @CompanyPresentation.GetFloor(selectedFirma). @CompanyPresentation.GetInfo(selectedFirma)</p>
-                            <img src="@CompanyPresentation.GetMapPath(selectedFirma)" alt="Kart over kontorplassering" />
-                        </div>
-                    }
+                    </div>
+                    <div class="detail-location">
+                        <h4>Finn veien:</h4>
+                        <p><strong>Etasje:</strong> @CompanyPresentation.GetFloor(selectedFirma). @CompanyPresentation.GetInfo(selectedFirma)</p>
+                    </div>
 
                     @if (!IsKioskMode)
                     {
@@ -58,8 +35,44 @@
                         </AuthorizeView>
                     }
                 </div>
+                <div class="detail-map">
+                    <img src="@CompanyPresentation.GetMapPath(selectedFirma)" alt="Kart over kontorplassering" />
+                </div>
             </div>
         </div>
+    }
+    else
+    {
+        <div class="screen active">
+            <Topbar NavigateTo="/firmaliste"/>
+            <div class="companydetails">
+                <div class="companylogo-row">
+                    <h2 id="companyname">@CompanyPresentation.GetName(selectedFirma)</h2>
+                    <img id="logo" src="@CompanyPresentation.GetLogoPath(selectedFirma)" alt="Firmalogo" />
+                </div>
+                <p><strong>E-post:</strong> @CompanyPresentation.GetEmail(selectedFirma)</p>
+                <p><strong>Telefon (+47):</strong> @CompanyPresentation.GetPhone(selectedFirma)</p>
+                <div class="map-section">
+                    <h4>Finn veien:</h4>
+                    <p><strong>Etasje:</strong> @CompanyPresentation.GetFloor(selectedFirma). @CompanyPresentation.GetInfo(selectedFirma)</p>
+                    <img src="@CompanyPresentation.GetMapPath(selectedFirma)" alt="Kart over kontorplassering" />
+                </div>
+
+                @if (!IsKioskMode)
+                {
+                    <AuthorizeView>
+                        <Authorized>
+                            <div class="button-row">
+                                <button @onclick="EditFirma"><span>Rediger Firma</span></button>
+                                <button @onclick="ShowConfirm"><span>Slett Firma</span></button>
+                                <Confirm @ref="_confirm" Caption="Vil Du Slette Firma?" OnConfirmed="DeleteFirma" />
+                            </div>
+                        </Authorized>
+                    </AuthorizeView>
+                }
+            </div>
+        </div>
+    }
 }
 else
 {

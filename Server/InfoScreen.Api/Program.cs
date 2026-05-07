@@ -1,4 +1,4 @@
-﻿using InfoScreen.Api.Extensions;
+using InfoScreen.Api.Extensions;
 using InfoScreen.Api.Middleware;
 using Scalar.AspNetCore;
 using Serilog;
@@ -11,7 +11,7 @@ public class Program
     {
         Log.Logger = new LoggerConfiguration().CreateBootstrapLogger();
 
-        WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+        var builder = WebApplication.CreateBuilder(args);
 
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();

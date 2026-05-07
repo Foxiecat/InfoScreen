@@ -3,46 +3,67 @@
 
 @using Microsoft.AspNetCore.Components.Authorization
 
-
-
 @if (Orientation == LayoutOrientation.Horizontal)
 {
-    _screenClass = "screen active company-list-horizontal";
-    _gridClass = "grid grid-horizontal";
+    <div class="screen active company-list-horizontal">
+        <Topbar NavigateTo="/" ShowSearch="true" OnSearch="SearchFirma" />
+        <div class="company-container">
+            <div class="grid grid-horizontal">
+                @if (CompanyState.LoadError)
+                {
+                    <p>Kunne ikke laste firmaene. Prøv igjen senere.</p>
+                }
+                else
+                {
+                    @foreach (Models.Company firma in filteredFirmaer)
+                    {
+                        <CompanyCard Company="@firma" OnClick="VisFirmainfo" />
+                    }
+                }
+            </div>
+        </div>
 
+        @if (!IsKioskMode)
+        {
+            <AuthorizeView>
+                <Authorized>
+                    <div class="button-row">
+                        <button @onclick="AddFirma"><span>Nytt Firma</span></button>
+                    </div>
+                </Authorized>
+            </AuthorizeView>
+        }
+    </div>
 }
 else
 {
-    _screenClass = "screen active";
-    _gridClass = "grid";
-}
-
-<div class="@_screenClass">
-    <Topbar NavigateTo="/" ShowSearch="true" OnSearch="SearchFirma" />
-    <div class="company-container">
-        <div class="@_gridClass">
-            @if (CompanyState.LoadError)
-            {
-                <p>Kunne ikke laste firmaene. Prøv igjen senere.</p>
-            }
-            else
-            {
-                @foreach (Models.Company firma in filteredFirmaer)
+    <div class="screen active">
+        <Topbar NavigateTo="/" ShowSearch="true" OnSearch="SearchFirma" />
+        <div class="company-container">
+            <div class="grid">
+                @if (CompanyState.LoadError)
                 {
-                    <CompanyCard Company="@firma" OnClick="VisFirmainfo" />
+                    <p>Kunne ikke laste firmaene. Prøv igjen senere.</p>
                 }
-            }
+                else
+                {
+                    @foreach (Models.Company firma in filteredFirmaer)
+                    {
+                        <CompanyCard Company="@firma" OnClick="VisFirmainfo" />
+                    }
+                }
+            </div>
         </div>
-    </div>
 
-    @if (!IsKioskMode)
-    {
-        <AuthorizeView>
-            <Authorized>
-                <div class="button-row">
-                    <button @onclick="AddFirma"><span>Nytt Firma</span></button>
-                </div>
-            </Authorized>
-        </AuthorizeView>
-    }
-</div>
+        @if (!IsKioskMode)
+        {
+            <AuthorizeView>
+                <Authorized>
+                    <div class="button-row">
+                        <button @onclick="AddFirma"><span>Nytt Firma</span></button>
+                    </div>
+                </Authorized>
+            </AuthorizeView>
+        }
+    </div>
+}
